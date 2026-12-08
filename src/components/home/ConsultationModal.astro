@@ -1,5 +1,6 @@
 ---
 const { subject = 'New Consultation Request - Ambit Website' } = Astro.props;
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 ---
 
 <!-- ===== CONSULTATION MODAL ===== -->
@@ -19,7 +20,7 @@ const { subject = 'New Consultation Request - Ambit Website' } = Astro.props;
     <!-- Form -->
     <div style="padding:1.5rem 1.75rem;">
       <form id="consult-form" class="space-y-4" onsubmit="submitConsultForm(event)">
-        <input type="hidden" name="access_key" value="393035a6-1d5a-44b0-9df3-d97b614ca691" />
+        <input type="hidden" name="access_key" value={web3formsKey} />
         <input type="hidden" name="subject" value={subject} />
 
         <p class="text-sm" style="color:#475569;">Please submit your email, we will contact you.</p>

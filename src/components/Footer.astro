@@ -1,6 +1,7 @@
 ---
 /** Optional props from country layouts — retained for compatibility. */
 const { countryPhone = '', countryEmail = 'nishant@ambitsol.co' } = Astro.props;
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 
 const path = Astro.url.pathname;
 const initialCountry = path.includes('/uae/') || path.includes('/uae') ? 'UAE' : 'US';
@@ -112,12 +113,13 @@ const marketsJson = JSON.stringify(markets);
 
       <form
         class="w-full lg:w-auto lg:min-w-[340px] xl:min-w-[400px]"
+        data-access-key={web3formsKey}
         x-data="{ email: '', sent: false, loading: false }"
         @submit.prevent="
           if (!email) return;
           loading = true;
           const fd = new FormData();
-          fd.append('access_key', '393035a6-1d5a-44b0-9df3-d97b614ca691');
+          fd.append('access_key', $el.dataset.accessKey || '');
           fd.append('subject', 'Newsletter Signup - Ambit Website');
           fd.append('email', email);
           fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })

@@ -1,4 +1,5 @@
 ---
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 ---
 
   <!-- ===== CTA / FORM ===== -->
@@ -73,7 +74,7 @@
                 body: new FormData($el)
               }).then(() => { submitted = true; loading = false; });
             ">
-            <input type="hidden" name="access_key" value="393035a6-1d5a-44b0-9df3-d97b614ca691" />
+            <input type="hidden" name="access_key" value={web3formsKey} />
             <input type="hidden" name="subject" value="New Consultation Request - Ambit Website" />
             <div>
               <label class="block text-xs font-semibold mb-1.5 uppercase tracking-wide text-gray-700">Email Address <span class="text-red-500">*</span></label>

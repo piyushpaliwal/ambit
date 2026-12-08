@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 ---
 
 <Layout title="Contact Us | Ambit Accounting & Bookkeeping" description="Get in touch with Ambit. Have questions about outsourcing your accounting or bookkeeping? Our team is ready to help — we respond within 24 hours.">
@@ -137,7 +139,7 @@ import Footer from '../components/Footer.astro';
                   body: new FormData($el)
                 }).then(() => { submitted = true; loading = false; }).catch(() => { loading = false; });
               ">
-              <input type="hidden" name="access_key" value="393035a6-1d5a-44b0-9df3-d97b614ca691" />
+              <input type="hidden" name="access_key" value={web3formsKey} />
               <input type="hidden" name="subject" value="New Contact Form Submission - Ambit Website" />
 
               <!-- Email -->
