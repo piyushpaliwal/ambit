@@ -1,8 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import ConsultationModal from '../components/home/ConsultationModal.astro';
 import { softwareTools } from '../data/softwareTools';
 
 const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
@@ -223,7 +221,203 @@ const taxStackTools = softwareTools.filter((tool) =>
   title="Form 1040 Preparation Support for CPA Firms | Ambit"
   description="Expert Form 1040 tax preparation support for US CPA firms. Expand your tax return capacity without increasing your in-house workload."
 >
-  <Navbar />
+  <!-- ===== LANDING PAGE HEADER & CALLBACK POPOVER ===== -->
+  <header
+    class="sticky top-0 z-50 border-b backdrop-blur-md"
+    style="background-color: rgba(255, 255, 255, 0.96); border-color: #EBE7E1;"
+    x-data="{
+      headOpen: false,
+      mobileNavOpen: false,
+      cbSubmitted: false,
+      cbLoading: false,
+      cbError: ''
+    }"
+    @click.outside="headOpen = false"
+    @keydown.escape.window="headOpen = false; mobileNavOpen = false"
+  >
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="#top" aria-label="Ambit Tax and Accounting Services LLP" class="flex-shrink-0">
+        <img
+          src="/images/ambit_logo.png"
+          alt="Ambit Tax and Accounting Services LLP"
+          class="h-[46px] sm:h-[52px] w-auto block object-contain"
+        />
+      </a>
+
+      <div class="flex items-center gap-3 sm:gap-6">
+        <nav
+          aria-label="Landing page sections"
+          class="hidden md:flex items-center gap-6 text-[15px] font-medium"
+          style="font-family: 'DM Sans', sans-serif; color: #334155;"
+        >
+          <a href="#security" class="transition-colors hover:text-[#2738C0]">Security</a>
+          <a href="#team" class="transition-colors hover:text-[#2738C0]">Our team</a>
+          <a href="#services" class="transition-colors hover:text-[#2738C0]">Services</a>
+          <a href="#process" class="transition-colors hover:text-[#2738C0]">Process</a>
+        </nav>
+
+        <button
+          type="button"
+          @click="headOpen = !headOpen; mobileNavOpen = false"
+          :aria-expanded="headOpen"
+          class="px-5 py-2.5 sm:py-3 rounded-[10px] font-semibold text-sm sm:text-[15px] text-white transition-all hover:opacity-90 cursor-pointer"
+          style="background-color: #0F172A; font-family: 'DM Sans', sans-serif;"
+          x-text="headOpen ? 'Close' : 'Talk to us'"
+        >
+          Talk to us
+        </button>
+
+        <button
+          type="button"
+          @click="mobileNavOpen = !mobileNavOpen; headOpen = false"
+          :aria-expanded="mobileNavOpen"
+          aria-label="Toggle section navigation"
+          class="md:hidden p-2 rounded-lg border transition-colors"
+          style="border-color: #EBE7E1; color: #0F172A;"
+        >
+          <svg x-show="!mobileNavOpen" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg x-show="mobileNavOpen" x-cloak class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Request a call back popover -->
+      <div
+        x-show="headOpen"
+        x-cloak
+        x-transition:enter="transition ease-out duration-150"
+        x-transition:enter-start="opacity-0 -translate-y-1.5"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-100"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-1.5"
+        class="absolute right-4 sm:right-6 lg:right-8 top-full mt-2 w-[360px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl p-6 z-50"
+        style="border: 1px solid #EBE7E1; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18); color: #0F172A;"
+      >
+        <div x-show="!cbSubmitted">
+          <h3
+            class="text-xl font-semibold mb-3.5"
+            style="font-family: 'Poppins', sans-serif; color: #0F172A;"
+          >
+            Request a call back
+          </h3>
+          <form
+            class="flex flex-col gap-3"
+            @submit.prevent="
+              cbError = '';
+              cbLoading = true;
+              fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: new FormData($el)
+              })
+                .then(async (res) => {
+                  if (!res.ok) throw new Error('Failed');
+                  cbSubmitted = true;
+                })
+                .catch(() => {
+                  cbError = 'Unable to send right now. Please try again.';
+                })
+                .finally(() => {
+                  cbLoading = false;
+                });
+            "
+          >
+            <input type="hidden" name="access_key" value={web3formsKey} />
+            <input type="hidden" name="subject" value="Callback Request - CPA Tax Landing Page" />
+            <input type="hidden" name="page" value="/cpa-tax" />
+
+            <div class="flex flex-col gap-1.5">
+              <label for="cb-name" class="text-sm font-semibold" style="color: #0F172A; font-family: 'DM Sans', sans-serif;">
+                Name
+              </label>
+              <input
+                id="cb-name"
+                name="name"
+                type="text"
+                required
+                class="w-full px-3.5 py-3 rounded-[10px] text-[15px] outline-none transition-all focus:ring-2 focus:ring-[#1a4480]/20"
+                style="border: 1px solid #9A947F; color: #0F172A;"
+              />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="cb-contact" class="text-sm font-semibold" style="color: #0F172A; font-family: 'DM Sans', sans-serif;">
+                Phone or email
+              </label>
+              <input
+                id="cb-contact"
+                name="contact"
+                type="text"
+                required
+                class="w-full px-3.5 py-3 rounded-[10px] text-[15px] outline-none transition-all focus:ring-2 focus:ring-[#1a4480]/20"
+                style="border: 1px solid #9A947F; color: #0F172A;"
+              />
+            </div>
+
+            <p x-show="cbError" x-cloak class="text-xs font-medium text-red-600" x-text="cbError"></p>
+
+            <button
+              type="submit"
+              :disabled="cbLoading"
+              class="mt-1 w-full py-3.5 px-4 rounded-[10px] font-bold text-base transition-all hover:opacity-95 disabled:opacity-60 cursor-pointer"
+              style="background-color: #C5A059; color: #0F172A; font-family: 'DM Sans', sans-serif;"
+            >
+              <span x-show="!cbLoading">Call me back</span>
+              <span x-show="cbLoading" x-cloak>Sending...</span>
+            </button>
+          </form>
+        </div>
+
+        <div x-show="cbSubmitted" x-cloak class="flex flex-col gap-2.5 py-1">
+          <div
+            class="w-10 h-10 rounded-full inline-flex items-center justify-center"
+            style="background-color: #0F172A;"
+          >
+            <svg class="w-5 h-5" style="color: #C5A059;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12l4 4 10-10" />
+            </svg>
+          </div>
+          <h3
+            class="text-xl font-semibold"
+            style="font-family: 'Poppins', sans-serif; color: #0F172A;"
+          >
+            Thank you. We'll call you back.
+          </h3>
+          <p class="text-[15px] leading-relaxed" style="font-family: 'DM Sans', sans-serif; color: #475569;">
+            Our team will connect with you shortly.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Section Links -->
+    <div
+      x-show="mobileNavOpen"
+      x-cloak
+      x-transition
+      class="md:hidden border-t bg-white px-4 py-3 flex flex-col gap-1"
+      style="border-color: #EBE7E1; font-family: 'DM Sans', sans-serif;"
+    >
+      {[
+        { label: 'Security', href: '#security' },
+        { label: 'Our team', href: '#team' },
+        { label: 'Services', href: '#services' },
+        { label: 'Process', href: '#process' },
+      ].map((item) => (
+        <a
+          href={item.href}
+          @click="mobileNavOpen = false"
+          class="px-3 py-2.5 rounded-lg text-sm font-medium transition-colors hover:bg-[#FDF9F3]"
+          style="color: #0F172A;"
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </header>
 
   <div id="cpa-tax-page">
     <!-- ===== HERO ===== -->
@@ -382,56 +576,37 @@ const taxStackTools = softwareTools.filter((tool) =>
       </div>
     </section>
 
-    <!-- ===== IN-PAGE NAV + SOFTWARE COMPATIBILITY STRIP ===== -->
+    <!-- ===== SOFTWARE COMPATIBILITY STRIP ===== -->
     <section
       class="border-b"
       style="background-color: #FDF9F3; border-color: #EBE7E1;"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
-            {[
-              { label: 'Security', href: '#security' },
-              { label: 'Our Team', href: '#team' },
-              { label: '1040 Services', href: '#services' },
-              { label: 'Process', href: '#process' },
-              { label: 'CPA Firm Enquiry', href: '#enquiry' },
-            ].map((link) => (
-              <a
-                href={link.href}
-                class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all hover:-translate-y-0.5"
-                style="font-family: 'DM Sans', sans-serif; background-color: #FFFFFF; color: #0F172A; border: 1px solid #E2DDD5;"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <span
+            class="text-sm sm:text-base font-medium"
+            style="font-family: 'DM Sans', sans-serif; color: #0F172A;"
+          >
+            Seamless preparation in your firm's tax &amp; accounting stack
+          </span>
 
-          <div class="flex flex-wrap items-center gap-4">
-            <span
-              class="text-xs font-semibold uppercase tracking-wider"
-              style="font-family: 'DM Sans', sans-serif; color: #64748B;"
-            >
-              Prepared in your stack:
-            </span>
-            <div class="flex flex-wrap items-center gap-3">
-              {taxStackTools.slice(0, 4).map((tool) => (
-                <div class="flex items-center gap-1.5">
-                  <img
-                    src={tool.logo}
-                    alt={tool.name}
-                    class="w-6 h-6 object-contain rounded"
-                    loading="lazy"
-                  />
-                  <span
-                    class="text-xs font-semibold"
-                    style="font-family: 'DM Sans', sans-serif; color: #0F172A;"
-                  >
-                    {tool.name}
-                  </span>
-                </div>
-              ))}
-            </div>
+          <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+            {taxStackTools.slice(0, 5).map((tool) => (
+              <div class="flex items-center gap-2">
+                <img
+                  src={tool.logo}
+                  alt={tool.name}
+                  class="w-6 h-6 object-contain rounded"
+                  loading="lazy"
+                />
+                <span
+                  class="text-xs sm:text-sm font-semibold"
+                  style="font-family: 'DM Sans', sans-serif; color: #0F172A;"
+                >
+                  {tool.name}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -1188,6 +1363,4 @@ const taxStackTools = softwareTools.filter((tool) =>
 
     <Footer />
   </div>
-
-  <ConsultationModal subject="New CPA Tax Preparation Consultation Request - Ambit Website" />
 </Layout>
