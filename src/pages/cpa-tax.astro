@@ -1,0 +1,1193 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import ConsultationModal from '../components/home/ConsultationModal.astro';
+import { softwareTools } from '../data/softwareTools';
+
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+
+const heroSteps = [
+  'Documents received securely',
+  'Document checklist prepared',
+  'Return prepared in your software',
+  'Quality check completed',
+  'Delivered for your review',
+];
+
+const securityTabs = [
+  {
+    key: 'A',
+    label: 'AES-256 Encryption',
+    title: 'AES-256 Encryption',
+    intro: '',
+    bullets: [
+      'Protection of sensitive data using AES-256 encryption where implemented.',
+      'Encryption at rest and during transmission, according to the actual systems used.',
+      'Secure file transfer procedures.',
+      'Protection of confidential client tax documents.',
+    ],
+    note: '',
+  },
+  {
+    key: 'B',
+    label: 'Written Information Security Plan (WISP)',
+    title: 'Written Information Security Plan (WISP)',
+    intro: '',
+    bullets: [
+      'Documented information security policies.',
+      'Risk assessment and monitoring.',
+      'Employee security awareness training.',
+      'Access management and data handling procedures.',
+      'Incident response and reporting procedures.',
+      'Periodic review and updates.',
+    ],
+    note: '',
+  },
+  {
+    key: 'C',
+    label: 'IRS Security Guidelines',
+    title: 'IRS Security Guidelines',
+    intro: 'Official references we highlight:',
+    bullets: [
+      'IRS Publication 4557 – Safeguarding Taxpayer Data.',
+      'IRS Publication 5708 – Creating a Written Information Security Plan.',
+      'FTC Safeguards Rule.',
+      'IRS Security Summit guidance.',
+    ],
+    note: 'These are especially relevant because tax professionals have legal obligations concerning taxpayer information and written security plans.',
+  },
+  {
+    key: 'D',
+    label: 'Additional security measures',
+    title: 'Additional security measures',
+    intro: '',
+    bullets: [
+      'Multi-Factor Authentication (MFA).',
+      'Role-Based Access Control.',
+      'Employee confidentiality agreements.',
+      'Secure password management.',
+      'Endpoint protection and firewall controls.',
+      'Access/activity monitoring and audit logs.',
+      'Secure data retention and disposal.',
+      'Employee background screening.',
+      'Security incident response procedures.',
+    ],
+    note: 'Shown where implemented.',
+  },
+];
+
+const teamProfiles = [
+  {
+    name: 'Greg Johnson, CPA',
+    subtitle: 'Certified Public Accountant (CPA) · 20+ yrs US tax & advisory',
+    badgePrimary: 'US CPA · Tax Advisor',
+    badgeSecondary: 'ProSeries · Lacerte · Drake Tax',
+    image: '/images/greg.png',
+    initials: 'GJ',
+    details: [
+      { label: 'Professional qualifications', value: 'Certified Public Accountant (CPA)' },
+      { label: 'Years of relevant experience', value: '20+ years' },
+      { label: 'US individual tax preparation experience', value: 'Extensive US federal & state oversight' },
+      { label: 'Tax software expertise', value: 'ProSeries, Lacerte, Drake Tax' },
+      { label: 'Tax return categories handled', value: '1040 Series, Business & Multi-State' },
+      { label: 'Areas of specialisation', value: 'Tax strategy, review & compliance' },
+      { label: 'PTIN status', value: 'Active CPA / Tax Advisory Oversight' },
+    ],
+  },
+  {
+    name: 'Nishant Sharma',
+    subtitle: 'Chartered Accountant · 22+ yrs cross-border accounting & tax',
+    badgePrimary: 'Managing Partner · CA',
+    badgeSecondary: 'Lacerte · ProSeries · QuickBooks',
+    image: '/images/nishant.jpg',
+    initials: 'NS',
+    details: [
+      { label: 'Professional qualifications', value: 'Chartered Accountant · Profit First (Adv.)' },
+      { label: 'Years of relevant experience', value: '22+ years' },
+      { label: 'US individual tax preparation experience', value: '20+ years supporting US firms' },
+      { label: 'Tax software expertise', value: 'ProSeries, Lacerte, QuickBooks' },
+      { label: 'Tax return categories handled', value: 'Form 1040, Business & Advisory' },
+      { label: 'Areas of specialisation', value: 'Workflow structuring & delivery QA' },
+      { label: 'PTIN status', value: 'Partner-led review & delivery oversight' },
+    ],
+  },
+  {
+    name: 'Dedicated 1040 Tax Pod',
+    subtitle: 'Qualified US Individual Tax Preparers · Assigned per firm',
+    badgePrimary: 'NDA-Bound · Dedicated Team',
+    badgeSecondary: 'Your Firm’s Tax Software',
+    image: '',
+    initials: '1040',
+    details: [
+      { label: 'Professional qualifications', value: 'Qualified Accounting & Tax Specialists' },
+      { label: 'Years of relevant experience', value: 'Matched to firm return complexity' },
+      { label: 'US individual tax preparation experience', value: 'Form 1040 & multi-schedule prep' },
+      { label: 'Tax software expertise', value: 'ProSeries, Drake Tax, Lacerte & more' },
+      { label: 'Tax return categories handled', value: '1040, 1040-SR, 1040-X, Schedules A–F' },
+      { label: 'Areas of specialisation', value: 'Self-employed, investments & rentals' },
+      { label: 'PTIN status', value: 'Provided where applicable per engagement' },
+    ],
+  },
+];
+
+const taxServices = [
+  {
+    num: '02',
+    title: 'Business and Self-Employment Returns',
+    desc: 'Schedule C, Schedule E, Schedule F and related reporting.',
+  },
+  {
+    num: '03',
+    title: 'Investment and Capital Gains Returns',
+    desc: 'Schedule D, interest, dividends and investment-related reporting.',
+  },
+  {
+    num: '04',
+    title: 'Amended Individual Returns',
+    desc: 'Form 1040-X preparation support.',
+  },
+  {
+    num: '05',
+    title: 'Deductions and Tax Credits',
+    desc: 'Schedule A, education credits, child-related credits and other applicable tax items.',
+  },
+  {
+    num: '06',
+    title: 'Additional Individual Tax Situations',
+    desc: 'Relevant foreign income, rental income, retirement distributions and other applicable schedules.',
+  },
+];
+
+const supportedForms = [
+  'Form 1040',
+  '1040-SR',
+  '1040-X',
+  'Schedule 1',
+  'Schedule 1-A',
+  'Schedule 2',
+  'Schedule 3',
+  'Schedule A',
+  'Schedule B',
+  'Schedule C',
+  'Schedule D',
+  'Schedule E',
+  'Schedule F',
+  'Applicable supporting forms',
+];
+
+const processSteps = [
+  {
+    num: '1',
+    title: 'Client Document Receipt',
+    desc: 'The CPA firm shares the assigned return documents through an agreed secure file-sharing channel.',
+  },
+  {
+    num: '2',
+    title: 'Document Organisation',
+    desc: 'Our team organises tax documents, identifies missing information and prepares a document checklist.',
+  },
+  {
+    num: '3',
+    title: 'Initial Tax Assessment',
+    desc: "We review the client's tax profile, prior-year return, income sources, deductions and applicable schedules.",
+  },
+  {
+    num: '4',
+    title: '1040 Tax Preparation',
+    desc: "Assigned tax professionals prepare the return using the CPA firm's preferred tax software and established workflow.",
+  },
+  {
+    num: '5',
+    title: 'Quality Check and Review',
+    desc: 'The return undergoes checks for data accuracy, calculations, supporting documentation and potential discrepancies.',
+  },
+  {
+    num: '6',
+    title: 'Review-Ready Return Delivery',
+    desc: 'We return the completed preparation file to the CPA firm with relevant notes, open questions and supporting documentation.',
+  },
+  {
+    num: '7',
+    title: 'Revisions and Final Handover',
+    desc: 'We address review comments and make requested corrections. The CPA firm retains final review, approval and filing responsibility as agreed.',
+  },
+];
+
+const taxStackTools = softwareTools.filter((tool) =>
+  ['ProSeries', 'Drake Tax', 'Lacerte', 'QuickBooks', 'Xero', 'ADP', 'Gusto'].includes(tool.name)
+);
+---
+
+<Layout
+  title="Form 1040 Preparation Support for CPA Firms | Ambit"
+  description="Expert Form 1040 tax preparation support for US CPA firms. Expand your tax return capacity without increasing your in-house workload."
+>
+  <Navbar />
+
+  <div id="cpa-tax-page">
+    <!-- ===== HERO ===== -->
+    <section
+      id="top"
+      class="relative overflow-hidden py-16 sm:py-20 lg:py-24"
+      style="background-color: #0F172A;"
+    >
+      <!-- Subtle architectural grid & ambient glow matching existing site pages -->
+      <div
+        class="absolute inset-0 opacity-20 pointer-events-none"
+        style="background-image: linear-gradient(#1E293B 1px, transparent 1px), linear-gradient(90deg, #1E293B 1px, transparent 1px); background-size: 64px 64px;"
+      ></div>
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background: radial-gradient(ellipse 75% 60% at 25% 30%, rgba(26,68,128,0.32) 0%, transparent 70%);"
+      ></div>
+      <div
+        class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full blur-3xl pointer-events-none"
+        style="background: #2738C0; opacity: 0.16;"
+      ></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div class="mb-5">
+              <span
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase"
+                style="background-color: rgba(197,160,89,0.12); border: 1px solid rgba(197,160,89,0.35); color: #C5A059; font-family: 'DM Sans', sans-serif;"
+              >
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: #C5A059;"></span>
+                Built for US CPA firms · Offshore tax preparation support
+              </span>
+            </div>
+
+            <h1
+              class="text-white font-semibold tracking-tight mb-6"
+              style="font-family: 'Poppins', sans-serif; font-size: clamp(2.1rem, 4.3vw, 3.35rem); line-height: 1.1; letter-spacing: -0.025em;"
+            >
+              Your Trusted
+              <span
+                class="inline-block font-normal"
+                style="font-family: 'Segoe Script', 'Yellowtail', cursive; color: #C5A059; margin: 0 0.12em;"
+              >Form 1040</span>
+              Preparation Partner for CPA Firms
+            </h1>
+
+            <p
+              class="text-base sm:text-lg leading-relaxed max-w-xl mb-8"
+              style="font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.78);"
+            >
+              Expert Form 1040 tax preparation support for US CPA firms. Expand your tax return capacity without increasing your in-house workload.
+            </p>
+
+            <div class="flex flex-wrap gap-3.5 items-center">
+              <a
+                href="#enquiry"
+                class="inline-flex items-center gap-3 pl-6 pr-1.5 py-1.5 text-sm font-semibold text-white rounded-full transition-all hover:opacity-95 hover:-translate-y-0.5"
+                style="font-family: 'Inter', sans-serif; background-color: #1a4480; box-shadow: 0 8px 28px rgba(26,68,128,0.45);"
+              >
+                Start a conversation
+                <span class="w-10 h-10 rounded-full flex items-center justify-center bg-white flex-shrink-0">
+                  <svg class="w-4 h-4" style="color: #1a4480;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
+                </span>
+              </a>
+              <a
+                href="#process"
+                class="inline-flex items-center gap-3 pl-6 pr-1.5 py-1.5 text-sm font-semibold rounded-full transition-all hover:-translate-y-0.5"
+                style="font-family: 'Inter', sans-serif; background-color: #FFFFFF; color: #0F172A;"
+              >
+                See how it works
+                <span class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: #1a4480;">
+                  <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <!-- Trust Bar -->
+            <div class="mt-10 pt-6 border-t border-white/15 flex flex-wrap items-center gap-y-3 gap-x-5 text-xs sm:text-sm text-slate-200 font-medium">
+              {[
+                'Written security plan',
+                'AES-256 encryption',
+                'You keep final review & filing',
+              ].map((item) => (
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#C5A059]/20 text-[#C5A059]">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <span class="font-semibold text-white">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Right Column: Workflow Card -->
+          <div class="lg:col-span-5">
+            <div
+              class="bg-white rounded-[20px] p-6 sm:p-7 flex flex-col gap-4"
+              style="border: 1px solid #EBE7E1; box-shadow: 0 24px 60px rgba(6,13,24,0.45);"
+            >
+              <div class="flex items-center justify-between gap-3">
+                <h2
+                  class="text-lg sm:text-xl font-semibold"
+                  style="font-family: 'Poppins', sans-serif; color: #0F172A;"
+                >
+                  From documents to review-ready
+                </h2>
+                <span
+                  class="text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap"
+                  style="background-color: #E8ECFB; color: #2738C0; font-family: 'DM Sans', sans-serif;"
+                >
+                  Your workflow
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                {heroSteps.map((step) => (
+                  <div
+                    class="flex items-center gap-3.5 px-4 py-3 rounded-xl transition-colors"
+                    style="background-color: #FDF9F3; border: 1px solid #EFEAE1;"
+                  >
+                    <span
+                      class="w-7 h-7 rounded-full inline-flex items-center justify-center flex-shrink-0"
+                      style="background-color: #1a4480;"
+                    >
+                      <svg class="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 12l4 4 10-10" />
+                      </svg>
+                    </span>
+                    <span
+                      class="text-sm sm:text-[15px] font-medium"
+                      style="font-family: 'DM Sans', sans-serif; color: #0F172A;"
+                    >
+                      {step}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p
+                class="text-xs sm:text-[13px] leading-relaxed pt-1"
+                style="font-family: 'DM Sans', sans-serif; color: #475569;"
+              >
+                The CPA firm retains final review, approval and filing responsibility.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== IN-PAGE NAV + SOFTWARE COMPATIBILITY STRIP ===== -->
+    <section
+      class="border-b"
+      style="background-color: #FDF9F3; border-color: #EBE7E1;"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <nav aria-label="Page sections" class="flex flex-wrap items-center gap-2">
+            {[
+              { label: 'Security', href: '#security' },
+              { label: 'Our Team', href: '#team' },
+              { label: '1040 Services', href: '#services' },
+              { label: 'Process', href: '#process' },
+              { label: 'CPA Firm Enquiry', href: '#enquiry' },
+            ].map((link) => (
+              <a
+                href={link.href}
+                class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all hover:-translate-y-0.5"
+                style="font-family: 'DM Sans', sans-serif; background-color: #FFFFFF; color: #0F172A; border: 1px solid #E2DDD5;"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <span
+              class="text-xs font-semibold uppercase tracking-wider"
+              style="font-family: 'DM Sans', sans-serif; color: #64748B;"
+            >
+              Prepared in your stack:
+            </span>
+            <div class="flex flex-wrap items-center gap-3">
+              {taxStackTools.slice(0, 4).map((tool) => (
+                <div class="flex items-center gap-1.5">
+                  <img
+                    src={tool.logo}
+                    alt={tool.name}
+                    class="w-6 h-6 object-contain rounded"
+                    loading="lazy"
+                  />
+                  <span
+                    class="text-xs font-semibold"
+                    style="font-family: 'DM Sans', sans-serif; color: #0F172A;"
+                  >
+                    {tool.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECURITY ===== -->
+    <section
+      id="security"
+      class="py-20 lg:py-28 scroll-mt-24"
+      style="background-color: #FFFFFF;"
+      x-data="{ activeTab: 0 }"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 lg:mb-14">
+          <p
+            class="uppercase mb-4"
+            style="font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 16px; line-height: 28px; letter-spacing: 1.63px; color: #2738C0;"
+          >
+            Data security and client confidentiality
+          </p>
+          <h2
+            class="mb-4"
+            style="font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.015em; color: #0F172A;"
+          >
+            Your Clients Tax Data Deserves More Than a
+            <span
+              class="inline-block"
+              style="font-family: 'Segoe Script', 'Yellowtail', cursive; font-weight: 400; font-size: clamp(28px, 4vw, 40px); color: #2738C0; margin: 0 0.1em;"
+            >Security</span>
+            Promise.
+          </h2>
+          <p
+            class="text-base sm:text-lg leading-relaxed"
+            style="font-family: 'DM Sans', sans-serif; color: #0F172AB2;"
+          >
+            We prioritise the confidentiality and protection of sensitive tax and financial information through defined security practices, controlled access and secure data handling.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <!-- Left: Tab Buttons -->
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            {securityTabs.map((tab, idx) => (
+              <button
+                type="button"
+                @click={`activeTab = ${idx}`}
+                class="text-left flex items-center gap-4 px-5 py-4 rounded-[15px] transition-all cursor-pointer"
+                :class={`activeTab === ${idx} ? 'shadow-sm' : 'hover:-translate-y-0.5'`}
+                :style={`activeTab === ${idx}
+                  ? 'border: 2px solid #2738C0; background-color: #E8ECFB; color: #0F172A;'
+                  : 'border: 1px solid #EBE7E1; background-color: #FFFFFF; color: #0F172A;'`}
+              >
+                <span
+                  class="w-10 h-10 rounded-xl inline-flex items-center justify-center font-bold text-sm flex-shrink-0 transition-colors"
+                  :style={`activeTab === ${idx}
+                    ? "font-family: 'Poppins', sans-serif; background-color: #2738C0; color: #FFFFFF;"
+                    : "font-family: 'Poppins', sans-serif; background-color: #F5F1EB; color: #0F172A;"`}
+                >
+                  {tab.key}
+                </span>
+                <span
+                  class="text-base sm:text-[17px] font-semibold leading-snug"
+                  style="font-family: 'DM Sans', sans-serif;"
+                >
+                  {tab.label}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <!-- Right: Tab Content Panel -->
+          <div
+            class="lg:col-span-7 rounded-[20px] p-7 sm:p-9 flex flex-col justify-center"
+            style="background-color: #FDF9F3; border: 1px solid #EBE7E1;"
+          >
+            {securityTabs.map((tab, idx) => (
+              <div
+                x-show={`activeTab === ${idx}`}
+                x-cloak={idx !== 0 ? true : undefined}
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 translate-y-1"
+                x-transition:enter-end="opacity-100 translate-y-0"
+                class="flex flex-col gap-4"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <h3
+                    class="text-xl sm:text-2xl font-semibold"
+                    style="font-family: 'Poppins', sans-serif; color: #0F172A;"
+                  >
+                    {tab.title}
+                  </h3>
+                  <span
+                    class="text-xs font-semibold px-3 py-1 rounded-full"
+                    style="background-color: #E8ECFB; color: #2738C0;"
+                  >
+                    Pillar {tab.key}
+                  </span>
+                </div>
+
+                {tab.intro && (
+                  <p
+                    class="text-base leading-relaxed"
+                    style="font-family: 'DM Sans', sans-serif; color: #475569;"
+                  >
+                    {tab.intro}
+                  </p>
+                )}
+
+                <ul class="flex flex-col gap-3">
+                  {tab.bullets.map((bullet) => (
+                    <li
+                      class="flex items-start gap-3 text-sm sm:text-base leading-relaxed"
+                      style="font-family: 'DM Sans', sans-serif; color: #0F172A;"
+                    >
+                      <span
+                        class="w-6 h-6 rounded-full inline-flex items-center justify-center flex-shrink-0 mt-0.5"
+                        style="background-color: #E8ECFB;"
+                      >
+                        <svg class="w-3.5 h-3.5" style="color: #2738C0;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12l4 4 10-10" />
+                        </svg>
+                      </span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {tab.note && (
+                  <p
+                    class="text-sm leading-relaxed pt-4 mt-1 border-t"
+                    style="font-family: 'DM Sans', sans-serif; color: #475569; border-color: #E2DDD5;"
+                  >
+                    {tab.note}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TEAM ===== -->
+    <section
+      id="team"
+      class="py-20 lg:py-28 scroll-mt-24"
+      style="background-color: #FDF9F3;"
+      x-data="{ openProfile: -1 }"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 lg:mb-14">
+          <p
+            class="uppercase mb-4"
+            style="font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 16px; line-height: 28px; letter-spacing: 1.63px; color: #2738C0;"
+          >
+            Meet the tax professionals behind your returns
+          </p>
+          <h2
+            class="mb-4"
+            style="font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.015em; color: #0F172A;"
+          >
+            Experienced Professionals.
+            <span
+              class="inline-block"
+              style="font-family: 'Segoe Script', 'Yellowtail', cursive; font-weight: 400; font-size: clamp(28px, 4vw, 40px); color: #2738C0; margin: 0 0.1em;"
+            >Accountable</span>
+            Tax Preparation.
+          </h2>
+          <p
+            class="text-base sm:text-lg leading-relaxed"
+            style="font-family: 'DM Sans', sans-serif; color: #0F172AB2;"
+          >
+            Your returns are handled by qualified accounting and tax professionals with relevant knowledge of US individual tax preparation.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+          {teamProfiles.map((person, idx) => (
+            <div
+              class="bg-white rounded-[20px] p-6 sm:p-7 flex flex-col gap-5 transition-all hover:-translate-y-0.5"
+              style="border: 1px solid #EBE7E1; box-shadow: 0 4px 20px rgba(15,23,42,0.04);"
+            >
+              <div class="flex items-center gap-4">
+                {person.image ? (
+                  <img
+                    src={person.image}
+                    alt={person.name}
+                    class="w-[72px] h-[72px] rounded-full object-cover object-top flex-shrink-0 border border-[#E8E3DC]"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div
+                    class="w-[72px] h-[72px] rounded-full flex items-center justify-center flex-shrink-0 font-bold text-base"
+                    style="background-color: #E8ECFB; color: #2738C0; font-family: 'Poppins', sans-serif;"
+                  >
+                    {person.initials}
+                  </div>
+                )}
+                <div class="min-w-0">
+                  <h3
+                    class="text-lg sm:text-xl font-semibold leading-snug"
+                    style="font-family: 'Poppins', sans-serif; color: #0F172A;"
+                  >
+                    {person.name}
+                  </h3>
+                  <p
+                    class="text-sm leading-snug mt-1"
+                    style="font-family: 'DM Sans', sans-serif; color: #475569;"
+                  >
+                    {person.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="text-xs font-semibold px-3 py-1.5 rounded-full"
+                  style="background-color: #E8ECFB; color: #1a4480; font-family: 'DM Sans', sans-serif;"
+                >
+                  {person.badgePrimary}
+                </span>
+                <span
+                  class="text-xs font-medium px-3 py-1.5 rounded-full"
+                  style="background-color: #F5F1EB; color: #0F172A; font-family: 'DM Sans', sans-serif;"
+                >
+                  {person.badgeSecondary}
+                </span>
+              </div>
+
+              <div
+                x-show={`openProfile === ${idx}`}
+                x-cloak
+                x-transition
+                class="flex flex-col gap-2.5 pt-4 border-t"
+                style="border-color: #EBE7E1;"
+              >
+                {person.details.map((row) => (
+                  <div class="flex justify-between gap-4 text-xs sm:text-sm leading-snug">
+                    <span style="color: #64748B; font-family: 'DM Sans', sans-serif;">{row.label}</span>
+                    <span class="font-semibold text-right" style="color: #0F172A; font-family: 'DM Sans', sans-serif;">
+                      {row.value}
+                    </span>
+                  </div>
+                ))}
+                <a
+                  href="#enquiry"
+                  class="mt-2 text-center rounded-xl py-2.5 px-4 text-sm font-semibold transition-colors hover:bg-[#E8ECFB]/60"
+                  style="border: 1px solid #1a4480; color: #1a4480; font-family: 'DM Sans', sans-serif;"
+                >
+                  Request full profile &amp; credentials
+                </a>
+              </div>
+
+              <button
+                type="button"
+                @click={`openProfile = openProfile === ${idx} ? -1 : ${idx}`}
+                class="w-full py-3 px-4 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 cursor-pointer"
+                style="background-color: #0F172A; font-family: 'DM Sans', sans-serif;"
+                x-text={`openProfile === ${idx} ? 'Close profile' : 'View full profile'`}
+              >
+                View full profile
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section
+      id="services"
+      class="py-20 lg:py-28 scroll-mt-24"
+      style="background-color: #FFFFFF;"
+      x-data="{ formsOpen: false }"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+        <div class="max-w-3xl">
+          <p
+            class="uppercase mb-4"
+            style="font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 16px; line-height: 28px; letter-spacing: 1.63px; color: #2738C0;"
+          >
+            Specialised 1040 tax preparation services
+          </p>
+          <h2
+            style="font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.015em; color: #0F172A;"
+          >
+            Individual Tax Returns.
+            <span
+              class="inline-block"
+              style="font-family: 'Segoe Script', 'Yellowtail', cursive; font-weight: 400; font-size: clamp(28px, 4vw, 40px); color: #2738C0; margin: 0 0.1em;"
+            >Professional</span>
+            Preparation. Reliable Support.
+          </h2>
+        </div>
+
+        <!-- Primary Focus Feature Banner -->
+        <div
+          class="rounded-[22px] p-7 sm:p-9 lg:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+          style="background-color: #0B1220;"
+        >
+          <div class="max-w-2xl flex flex-col gap-2.5">
+            <span
+              class="uppercase text-xs sm:text-[13px] font-semibold tracking-[0.14em]"
+              style="font-family: 'DM Sans', sans-serif; color: #C5A880;"
+            >
+              Our primary focus
+            </span>
+            <h3
+              class="text-2xl sm:text-[28px] font-semibold text-white leading-tight"
+              style="font-family: 'Poppins', sans-serif;"
+            >
+              Form 1040 – Individual Income Tax Returns
+            </h3>
+            <p
+              class="text-base leading-relaxed"
+              style="font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.72);"
+            >
+              Preparation support for individual federal income tax returns.
+            </p>
+          </div>
+          <div class="flex-shrink-0">
+            <a
+              href="#enquiry"
+              class="inline-flex items-center gap-3 pl-6 pr-1.5 py-1.5 text-sm font-semibold rounded-full transition-all hover:-translate-y-0.5"
+              style="font-family: 'Inter', sans-serif; background-color: #FFFFFF; color: #0F172A;"
+            >
+              Discuss your 1040 volume
+              <span class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: #2738C0;">
+                <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H7M17 7v10" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Secondary Service Cards (02 - 06) -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          {taxServices.map((svc) => (
+            <div
+              class="rounded-[18px] p-6 sm:p-7 flex flex-col gap-3 transition-all hover:-translate-y-0.5"
+              style="background-color: #FDF9F3; border: 1px solid #EBE7E1; box-shadow: 0 2px 14px rgba(15,23,42,0.03);"
+            >
+              <span
+                class="inline-flex items-center justify-center w-9 h-9 rounded-full text-xs font-bold"
+                style="background-color: #E8ECFB; color: #2738C0; font-family: 'Poppins', sans-serif;"
+              >
+                {svc.num}
+              </span>
+              <h3
+                class="text-lg sm:text-[19px] font-semibold leading-snug"
+                style="font-family: 'Poppins', sans-serif; color: #0F172A;"
+              >
+                {svc.title}
+              </h3>
+              <p
+                class="text-sm sm:text-[15px] leading-relaxed"
+                style="font-family: 'DM Sans', sans-serif; color: #0F172AB2;"
+              >
+                {svc.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Supported Tax Forms Accordion -->
+        <div
+          class="rounded-[16px] p-1.5"
+          style="border: 1px solid #EBE7E1; background-color: #FFFFFF;"
+        >
+          <button
+            type="button"
+            @click="formsOpen = !formsOpen"
+            :aria-expanded="formsOpen"
+            class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-base sm:text-[17px] cursor-pointer"
+            style="font-family: 'DM Sans', sans-serif; color: #0F172A;"
+          >
+            <span>Explore Supported Tax Forms and Schedules</span>
+            <span
+              class="w-8 h-8 rounded-full inline-flex items-center justify-center text-lg font-bold flex-shrink-0 transition-colors"
+              style="background-color: #E8ECFB; color: #2738C0;"
+              x-text="formsOpen ? '–' : '+'"
+            >
+              +
+            </span>
+          </button>
+
+          <div
+            x-show="formsOpen"
+            x-cloak
+            x-transition
+            class="px-5 pb-5 pt-1 flex flex-col gap-4"
+          >
+            <div class="flex flex-wrap gap-2">
+              {supportedForms.map((formName) => (
+                <span
+                  class="text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full"
+                  style="background-color: #E8ECFB; color: #1a4480; border: 1px solid #D8E1FB; font-family: 'DM Sans', sans-serif;"
+                >
+                  {formName}
+                </span>
+              ))}
+            </div>
+            <p
+              class="text-sm leading-relaxed"
+              style="font-family: 'DM Sans', sans-serif; color: #475569;"
+            >
+              Plus applicable supporting forms. The precise scope is confirmed for each engagement. The IRS maintains the current Form 1040 and schedule guidance.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section
+      id="process"
+      class="py-20 lg:py-28 scroll-mt-24"
+      style="background-color: #E8E4DB;"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
+        <div class="max-w-3xl">
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+            style="background: rgba(11,27,50,0.08); color: #2738C0; font-family: 'DM Sans', sans-serif;"
+          >
+            <span class="w-2 h-2 rounded-full" style="background-color: #2738C0;"></span>
+            How our 1040 tax preparation process works
+          </div>
+          <h2
+            style="font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.015em; color: #0F172A;"
+          >
+            A Clear Process. From Document Collection to
+            <span
+              class="inline-block"
+              style="font-family: 'Segoe Script', 'Yellowtail', cursive; font-weight: 400; font-size: clamp(28px, 4vw, 40px); color: #2738C0; margin: 0 0.1em;"
+            >Review-Ready</span>
+            Returns.
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {processSteps.map((step) => (
+            <div
+              class="bg-white rounded-[18px] p-6 flex flex-col gap-3 transition-all hover:-translate-y-0.5"
+              style="border: 1px solid #E2DDD5; box-shadow: 0 4px 18px rgba(15,23,42,0.04);"
+            >
+              <span
+                class="w-10 h-10 rounded-full inline-flex items-center justify-center font-bold text-base text-white flex-shrink-0"
+                style="background-color: #0B1B32; font-family: 'Poppins', sans-serif;"
+              >
+                {step.num}
+              </span>
+              <h3
+                class="text-lg font-semibold leading-snug"
+                style="font-family: 'Poppins', sans-serif; color: #0F172A;"
+              >
+                {step.title}
+              </h3>
+              <p
+                class="text-sm sm:text-[15px] leading-relaxed"
+                style="font-family: 'DM Sans', sans-serif; color: #475569;"
+              >
+                {step.desc}
+              </p>
+            </div>
+          ))}
+
+          <!-- Card 8: CTA Card -->
+          <div
+            class="rounded-[18px] p-6 flex flex-col justify-between gap-6 text-white"
+            style="background-color: #0B1220;"
+          >
+            <div class="flex flex-col gap-2">
+              <span
+                class="text-xs font-semibold uppercase tracking-widest"
+                style="color: #C5A880; font-family: 'DM Sans', sans-serif;"
+              >
+                Scale with control
+              </span>
+              <h3
+                class="text-xl font-semibold leading-snug text-white"
+                style="font-family: 'Poppins', sans-serif;"
+              >
+                Ready to add preparation capacity?
+              </h3>
+            </div>
+            <a
+              href="#enquiry"
+              class="inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-full text-sm font-semibold text-white transition-all hover:opacity-95 hover:-translate-y-0.5"
+              style="background-color: #2738C0; font-family: 'DM Sans', sans-serif;"
+            >
+              Start a conversation
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 17L17 7M17 7H7M17 7v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CPA FIRM ENQUIRY ===== -->
+    <section
+      id="enquiry"
+      class="py-20 lg:py-28 scroll-mt-24"
+      style="background-color: #0F172A; border-bottom: 1px solid #1E293B;"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <!-- Left Column -->
+          <div class="lg:col-span-5 flex flex-col gap-6 text-white">
+            <div>
+              <p
+                class="uppercase mb-3 text-xs sm:text-sm font-semibold tracking-[0.14em]"
+                style="font-family: 'DM Sans', sans-serif; color: #C5A880;"
+              >
+                CPA firm enquiry
+              </p>
+              <h2
+                class="font-semibold text-white"
+                style="font-family: 'Poppins', sans-serif; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -0.02em;"
+              >
+                Let's Build Your
+                <span
+                  class="inline-block font-normal"
+                  style="font-family: 'Segoe Script', 'Yellowtail', cursive; color: #C5A059; margin: 0 0.1em;"
+                >Tax Preparation</span>
+                Support Team.
+              </h2>
+            </div>
+
+            <p
+              class="text-base sm:text-lg leading-relaxed"
+              style="font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.75);"
+            >
+              Tell us about your firm and tax preparation requirements. Our team will connect with you to understand your workflow and discuss the right support model.
+            </p>
+
+            <ul class="flex flex-col gap-3.5 text-sm sm:text-base" style="font-family: 'DM Sans', sans-serif; color: #E2E8F0;">
+              {[
+                'A short form, under a minute',
+                'A conversation about your workflow, not a sales script',
+                'You keep final review, approval and filing',
+              ].map((item) => (
+                <li class="flex items-center gap-3">
+                  <span class="w-5 h-5 rounded-full inline-flex items-center justify-center bg-[#C5A059]/20 text-[#C5A059] flex-shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="pt-6 border-t border-white/15 flex flex-col gap-2 text-sm" style="font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.68);">
+              <div>
+                <span class="font-semibold text-white">US direct line:</span>{' '}
+                <a href="tel:+17068949160" class="hover:underline" style="color: #C5A880;">
+                  +1 (706) 894-9160
+                </a>
+              </div>
+              <div>
+                <span class="font-semibold text-white">Email:</span>{' '}
+                <a href="mailto:nishant@ambitsol.co" class="hover:underline" style="color: #C5A880;">
+                  nishant@ambitsol.co
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Form Card -->
+          <div class="lg:col-span-7">
+            <div
+              class="bg-white rounded-[22px] p-7 sm:p-9 shadow-2xl"
+              style="color: #0F172A;"
+              x-data="{ submitted: false, loading: false, errorMsg: '' }"
+            >
+              <form
+                x-show="!submitted"
+                class="flex flex-col gap-4"
+                @submit.prevent="
+                  errorMsg = '';
+                  loading = true;
+                  fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: new FormData($el)
+                  })
+                    .then(async (res) => {
+                      if (!res.ok) throw new Error('Submission failed');
+                      submitted = true;
+                    })
+                    .catch(() => {
+                      errorMsg = 'Unable to submit right now. Please try again or email nishant@ambitsol.co.';
+                    })
+                    .finally(() => {
+                      loading = false;
+                    });
+                "
+              >
+                <input type="hidden" name="access_key" value={web3formsKey} />
+                <input type="hidden" name="subject" value="New CPA Firm 1040 Enquiry - Ambit Website" />
+                <input type="hidden" name="page" value="/cpa-tax" />
+
+                <h3
+                  class="text-2xl font-semibold mb-1"
+                  style="font-family: 'Poppins', sans-serif; color: #0F172A;"
+                >
+                  Tell us about your firm
+                </h3>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="cpa-name" class="text-xs font-semibold uppercase tracking-wide" style="color: #374151;">
+                      Your name <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="cpa-name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Full name"
+                      class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all bg-[#F8FAFC] focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                      style="border-color: #E2E8F0; color: #0F172A;"
+                    />
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="cpa-firm" class="text-xs font-semibold uppercase tracking-wide" style="color: #374151;">
+                      CPA firm name <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="cpa-firm"
+                      name="firm_name"
+                      type="text"
+                      required
+                      placeholder="Your firm name"
+                      class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all bg-[#F8FAFC] focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                      style="border-color: #E2E8F0; color: #0F172A;"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="cpa-email" class="text-xs font-semibold uppercase tracking-wide" style="color: #374151;">
+                      Work email <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="cpa-email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="you@cpafirm.com"
+                      class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all bg-[#F8FAFC] focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                      style="border-color: #E2E8F0; color: #0F172A;"
+                    />
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="cpa-phone" class="text-xs font-semibold uppercase tracking-wide" style="color: #374151;">
+                      Phone <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                      id="cpa-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      placeholder="+1 (555) 000-0000"
+                      class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all bg-[#F8FAFC] focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                      style="border-color: #E2E8F0; color: #0F172A;"
+                    />
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="cpa-service" class="text-xs font-semibold uppercase tracking-wide" style="color: #374151;">
+                    What do you need help with?
+                  </label>
+                  <select
+                    id="cpa-service"
+                    name="service"
+                    class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all bg-[#F8FAFC] focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                    style="border-color: #E2E8F0; color: #0F172A;"
+                  >
+                    <option>Individual Tax Returns (1040 Series)</option>
+                    <option>Business Tax Returns (1120, 1120-S, 1065)</option>
+                    <option>Nonprofit Tax Returns (990 Series)</option>
+                    <option>Payroll and Employment Tax Returns</option>
+                    <option>International Tax Form</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="cpa-message" class="text-xs font-semibold uppercase tracking-wide" style="color: #374151;">
+                    Message <span class="font-normal lowercase text-[#64748B]">(optional)</span>
+                  </label>
+                  <textarea
+                    id="cpa-message"
+                    name="message"
+                    rows="3"
+                    placeholder="Share your approximate 1040 volume, software, or timeline..."
+                    class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all bg-[#F8FAFC] focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15 resize-y"
+                    style="border-color: #E2E8F0; color: #0F172A;"
+                  ></textarea>
+                </div>
+
+                <p x-show="errorMsg" x-cloak class="text-xs font-medium text-red-600" x-text="errorMsg"></p>
+
+                <button
+                  type="submit"
+                  :disabled="loading"
+                  class="mt-1 w-full py-4 px-6 text-sm sm:text-base font-bold text-white rounded-xl transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60 cursor-pointer"
+                  style="background: linear-gradient(135deg, #1a4480 0%, #2738C0 100%); box-shadow: 0 6px 20px rgba(26,68,128,0.35); font-family: 'DM Sans', sans-serif;"
+                >
+                  <span x-show="!loading">Request a conversation &rarr;</span>
+                  <span x-show="loading" x-cloak>Sending...</span>
+                </button>
+
+                <p class="text-xs text-center" style="color: #64748B;">
+                  The CPA firm retains final review, approval and filing responsibility as agreed.
+                </p>
+              </form>
+
+              <!-- Success State -->
+              <div x-show="submitted" x-cloak x-transition class="py-10 flex flex-col items-start gap-4">
+                <span
+                  class="w-12 h-12 rounded-full inline-flex items-center justify-center"
+                  style="background-color: #0F172A;"
+                >
+                  <svg class="w-6 h-6" style="color: #C5A059;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12l4 4 10-10" />
+                  </svg>
+                </span>
+                <h3
+                  class="text-2xl font-semibold"
+                  style="font-family: 'Poppins', sans-serif; color: #0F172A;"
+                >
+                  Thank you. We'll be in touch.
+                </h3>
+                <p
+                  class="text-base leading-relaxed"
+                  style="font-family: 'DM Sans', sans-serif; color: #475569;"
+                >
+                  Our team will connect with you to understand your workflow and discuss the right support model for your firm.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+  </div>
+
+  <ConsultationModal subject="New CPA Tax Preparation Consultation Request - Ambit Website" />
+</Layout>
