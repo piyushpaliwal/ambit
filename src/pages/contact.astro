@@ -3,7 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
-const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+const web3formsKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_SEO ??
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ??
+  '';
 ---
 
 <Layout title="Contact Us | Ambit Accounting & Bookkeeping" description="Get in touch with Ambit. Have questions about outsourcing your accounting or bookkeeping? Our team is ready to help — we respond within 24 hours.">
@@ -133,11 +136,12 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 
             <form class="space-y-5" x-data="{ submitted: false, loading: false }"
               @submit.prevent="
+                const req = window.submitWeb3Forms($el);
                 loading = true;
-                fetch('https://api.web3forms.com/submit', {
-                  method: 'POST',
-                  body: new FormData($el)
-                }).then(() => { submitted = true; loading = false; }).catch(() => { loading = false; });
+                req
+                  .then(() => { submitted = true; })
+                  .catch(() => {})
+                  .finally(() => { loading = false; });
               ">
               <input type="hidden" name="access_key" value={web3formsKey} />
               <input type="hidden" name="subject" value="New Contact Form Submission - Ambit Website" />

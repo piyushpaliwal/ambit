@@ -1,5 +1,8 @@
 ---
-const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+const web3formsKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_SEO ??
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ??
+  '';
 ---
 
   <!-- ===== CTA / FORM ===== -->
@@ -68,11 +71,12 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
           <p class="text-sm text-gray-500 mb-6">Please submit your email, we will contact you.</p>
           <form class="space-y-4" x-show="!submitted"
             @submit.prevent="
+              const req = window.submitWeb3Forms($el);
               loading = true;
-              fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: new FormData($el)
-              }).then(() => { submitted = true; loading = false; });
+              req
+                .then(() => { submitted = true; })
+                .catch(() => {})
+                .finally(() => { loading = false; });
             ">
             <input type="hidden" name="access_key" value={web3formsKey} />
             <input type="hidden" name="subject" value="New Consultation Request - Ambit Website" />

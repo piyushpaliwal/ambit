@@ -1,6 +1,9 @@
 ---
 const { subject = 'New Consultation Request - Ambit Website' } = Astro.props;
-const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+const web3formsKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_SEO ??
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ??
+  '';
 ---
 
 <!-- ===== CONSULTATION MODAL ===== -->
@@ -69,17 +72,13 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
   function submitConsultForm(e) {
     e.preventDefault();
     const btn = document.getElementById('consult-submit-btn');
+    const req = window.submitWeb3Forms(e.target);
     btn.textContent = 'Sending...';
     btn.disabled = true;
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: new FormData(e.target)
-    }).then(() => {
-      btn.textContent = 'Book Free Consultation';
-      btn.disabled = false;
+    req.then(() => {
       document.getElementById('consult-form').style.display = 'none';
       document.getElementById('consult-success').style.display = 'block';
-    }).catch(() => {
+    }).catch(() => {}).finally(() => {
       btn.textContent = 'Book Free Consultation';
       btn.disabled = false;
     });

@@ -1,7 +1,10 @@
 ---
 /** Optional props from country layouts — retained for compatibility. */
 const { countryPhone = '', countryEmail = 'nishant@ambitsol.co' } = Astro.props;
-const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+const web3formsKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_SEO ??
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ??
+  '';
 
 const path = Astro.url.pathname;
 const initialCountry = path.includes('/uae/') || path.includes('/uae') ? 'UAE' : 'US';
@@ -117,16 +120,15 @@ const marketsJson = JSON.stringify(markets);
         x-data="{ email: '', sent: false, loading: false }"
         @submit.prevent="
           if (!email) return;
+          const req = window.submitWeb3Forms($el);
           loading = true;
-          const fd = new FormData();
-          fd.append('access_key', $el.dataset.accessKey || '');
-          fd.append('subject', 'Newsletter Signup - Ambit Website');
-          fd.append('email', email);
-          fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
-            .then(() => { sent = true; loading = false; })
-            .catch(() => { loading = false; });
+          req
+            .then(() => { sent = true; })
+            .catch(() => {})
+            .finally(() => { loading = false; });
         "
       >
+        <input type="hidden" name="subject" value="Newsletter Signup - Ambit Website" />
         <p
           class="mb-2.5"
           style="font-family: 'DM Sans', sans-serif; font-weight: 400; font-size: 13px; color: rgba(255,255,255,0.72);"

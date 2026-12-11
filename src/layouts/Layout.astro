@@ -49,6 +49,8 @@ const canonicalURL = new URL(pathname, site);
     <slot />
     <script>
       import Alpine from 'alpinejs';
+      import { submitWeb3Forms } from '../utils/web3forms';
+      window.submitWeb3Forms = submitWeb3Forms;
       window.Alpine = Alpine;
       Alpine.start();
     </script>

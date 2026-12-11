@@ -3,7 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import { softwareTools } from '../data/softwareTools';
 
-const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+const web3formsKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_SEO ??
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ??
+  '';
 
 const heroSteps = [
   'Documents received securely',
@@ -308,15 +311,10 @@ const taxStackTools = softwareTools.filter((tool) =>
             class="flex flex-col gap-3"
             @submit.prevent="
               cbError = '';
+              const req = window.submitWeb3Forms($el);
               cbLoading = true;
-              fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: new FormData($el)
-              })
-                .then(async (res) => {
-                  if (!res.ok) throw new Error('Failed');
-                  cbSubmitted = true;
-                })
+              req
+                .then(() => { cbSubmitted = true; })
                 .catch(() => {
                   cbError = 'Unable to send right now. Please try again.';
                 })
@@ -1191,15 +1189,10 @@ const taxStackTools = softwareTools.filter((tool) =>
                 class="flex flex-col gap-4"
                 @submit.prevent="
                   errorMsg = '';
+                  const req = window.submitWeb3Forms($el);
                   loading = true;
-                  fetch('https://api.web3forms.com/submit', {
-                    method: 'POST',
-                    body: new FormData($el)
-                  })
-                    .then(async (res) => {
-                      if (!res.ok) throw new Error('Submission failed');
-                      submitted = true;
-                    })
+                  req
+                    .then(() => { submitted = true; })
                     .catch(() => {
                       errorMsg = 'Unable to submit right now. Please try again or email nishant@ambitsol.co.';
                     })
@@ -1298,6 +1291,7 @@ const taxStackTools = softwareTools.filter((tool) =>
                     <option>Nonprofit Tax Returns (990 Series)</option>
                     <option>Payroll and Employment Tax Returns</option>
                     <option>International Tax Form</option>
+                    <option>Other Services</option>
                   </select>
                 </div>
 
