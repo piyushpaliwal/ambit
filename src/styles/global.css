@@ -2,6 +2,37 @@
 
 [x-cloak] { display: none !important; }
 
+/* Shared blog article readability and overflow protection */
+article {
+  min-width: 0;
+  max-width: 72ch;
+  width: 100%;
+}
+
+article p,
+article li,
+article td,
+article th {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+article p {
+  line-height: 1.75;
+}
+
+article img,
+article table,
+article pre,
+article blockquote,
+article .overflow-x-auto {
+  max-width: 100%;
+}
+
+article img {
+  height: auto;
+}
+
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }

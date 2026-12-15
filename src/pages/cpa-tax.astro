@@ -134,29 +134,28 @@ const teamProfiles = [
 
 const taxServices = [
   {
-    num: '02',
     title: 'Business and Self-Employment Returns',
     desc: 'Schedule C, Schedule E, Schedule F and related reporting.',
   },
   {
-    num: '03',
-    title: 'Investment and Capital Gains Returns',
+    title: 'Investment and Capital Gains',
     desc: 'Schedule D, interest, dividends and investment-related reporting.',
   },
   {
-    num: '04',
     title: 'Amended Individual Returns',
     desc: 'Form 1040-X preparation support.',
   },
   {
-    num: '05',
     title: 'Deductions and Tax Credits',
     desc: 'Schedule A, education credits, child-related credits and other applicable tax items.',
   },
   {
-    num: '06',
     title: 'Additional Individual Tax Situations',
     desc: 'Relevant foreign income, rental income, retirement distributions and other applicable schedules.',
+  },
+  {
+    title: 'Estimated Tax and Extensions',
+    desc: 'Form 1040-ES calculations and Form 4868 extension preparation.',
   },
 ];
 
@@ -215,9 +214,13 @@ const processSteps = [
   },
 ];
 
-const taxStackTools = softwareTools.filter((tool) =>
-  ['ProSeries', 'Drake Tax', 'Lacerte', 'QuickBooks', 'Xero', 'ADP', 'Gusto'].includes(tool.name)
-);
+const taxStackTools = [
+  { name: 'Lacerte', logo: '/images/tools/lacerte.png' },
+  { name: 'Drake', logo: '/images/tools/drake-tax.jpg' },
+  ...softwareTools.filter((tool) => tool.name === 'ADP'),
+  { name: 'CCH', logo: '/images/tools/cch.svg' },
+  ...softwareTools.filter((tool) => tool.name === 'ProSeries'),
+];
 ---
 
 <Layout
@@ -589,7 +592,7 @@ const taxStackTools = softwareTools.filter((tool) =>
           </span>
 
           <div class="flex flex-wrap items-center gap-4 sm:gap-6">
-            {taxStackTools.slice(0, 5).map((tool) => (
+            {taxStackTools.map((tool) => (
               <div class="flex items-center gap-2">
                 <img
                   src={tool.logo}
@@ -941,19 +944,13 @@ const taxStackTools = softwareTools.filter((tool) =>
           </div>
         </div>
 
-        <!-- Secondary Service Cards (02 - 06) -->
+        <!-- Secondary Service Cards -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
           {taxServices.map((svc) => (
             <div
               class="rounded-[18px] p-6 sm:p-7 flex flex-col gap-3 transition-all hover:-translate-y-0.5"
               style="background-color: #FDF9F3; border: 1px solid #EBE7E1; box-shadow: 0 2px 14px rgba(15,23,42,0.03);"
             >
-              <span
-                class="inline-flex items-center justify-center w-9 h-9 rounded-full text-xs font-bold"
-                style="background-color: #E8ECFB; color: #2738C0; font-family: 'Poppins', sans-serif;"
-              >
-                {svc.num}
-              </span>
               <h3
                 class="text-lg sm:text-[19px] font-semibold leading-snug"
                 style="font-family: 'Poppins', sans-serif; color: #0F172A;"
