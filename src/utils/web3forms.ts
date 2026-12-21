@@ -1,7 +1,18 @@
+export const DEFAULT_WEB3FORMS_KEYS = {
+  seo: '32f13426-0cbc-45ea-98fd-b6ab7a593d43',
+  alex: '6a8f8df2-b37d-4a33-94d9-2131da605ccf',
+  nishant: '393035a6-1d5a-44b0-9df3-d97b614ca691',
+} as const;
+
+export const PRIMARY_WEB3FORMS_KEY =
+  (import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_SEO ?? '').trim() ||
+  (import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '').trim() ||
+  DEFAULT_WEB3FORMS_KEYS.seo;
+
 const RAW_ENV_KEYS = [
-  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_SEO,
-  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_ALEX,
-  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_NISHANT,
+  (import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_SEO ?? '').trim() || DEFAULT_WEB3FORMS_KEYS.seo,
+  (import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_ALEX ?? '').trim() || DEFAULT_WEB3FORMS_KEYS.alex,
+  (import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_NISHANT ?? '').trim() || DEFAULT_WEB3FORMS_KEYS.nishant,
   import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY,
   ...(import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEYS ?? '').split(/[\s,;]+/),
 ];

@@ -1,8 +1,6 @@
 ---
-const web3formsKey =
-  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_SEO ??
-  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ??
-  '';
+import { PRIMARY_WEB3FORMS_KEY } from '../../utils/web3forms';
+const web3formsKey = PRIMARY_WEB3FORMS_KEY;
 ---
 
   <!-- ===== CTA / FORM ===== -->

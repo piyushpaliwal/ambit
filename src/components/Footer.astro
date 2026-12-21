@@ -1,10 +1,8 @@
 ---
+import { PRIMARY_WEB3FORMS_KEY } from '../utils/web3forms';
 /** Optional props from country layouts — retained for compatibility. */
 const { countryPhone = '', countryEmail = 'nishant@ambitsol.co' } = Astro.props;
-const web3formsKey =
-  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY_SEO ??
-  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ??
-  '';
+const web3formsKey = PRIMARY_WEB3FORMS_KEY;
 
 const path = Astro.url.pathname;
 const initialCountry = path.includes('/uae/') || path.includes('/uae') ? 'UAE' : 'US';
