@@ -18,6 +18,8 @@ const isActive = (href: string) => {
     mobileFinanceOpen: false,
     mobileUSOpen: false,
     mobileUAEOpen: false,
+    mobileTaxServiceOpen: false,
+    taxServiceOpen: false,
     countryOpen: false,
     country: '${initialCountry}',
     lang: 'EN',
@@ -322,7 +324,51 @@ const isActive = (href: string) => {
                       {[
                         ['Overview', '/services/finance-accounting-tax/us/overview'],
                         ['Accounting & Bookkeeping', '/services/finance-accounting-tax/us/accounting-bookkeeping'],
-                        ['Tax Compliance', '/services/finance-accounting-tax/us/tax-compliance'],
+                      ].map(([label, href]) => (
+                        <li>
+                          <a
+                            href={href}
+                            class="text-sm block py-0.5 transition-colors hover:text-white"
+                            style="color: #64748B; text-decoration: none;"
+                          >{label}</a>
+                        </li>
+                      ))}
+
+                      <li>
+                        <button
+                          type="button"
+                          class="text-sm flex items-center gap-1.5 py-0.5 transition-colors hover:text-white"
+                          style="color: #64748B;"
+                          @click="taxServiceOpen = !taxServiceOpen"
+                          @mouseenter="taxServiceOpen = true"
+                          :aria-expanded="taxServiceOpen.toString()"
+                        >
+                          Tax Service
+                          <svg class="w-3 h-3 transition-transform duration-200" :class="taxServiceOpen ? 'rotate-90' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+
+                        <div
+                          x-show="taxServiceOpen"
+                          x-cloak
+                          class="mt-1 ml-3 pl-3 space-y-2"
+                          style="border-left: 1px solid #1E293B; display: none;"
+                        >
+                          <div>
+                            <div class="text-sm font-semibold" style="color: #94A3B8;">Individual Tax</div>
+                            <a href="/cpa-tax" class="block pl-3 text-sm py-0.5 transition-colors hover:text-white" style="color: #64748B; text-decoration: none;">1040 Tax</a>
+                          </div>
+                          <div>
+                            <div class="text-sm font-semibold" style="color: #94A3B8;">Business Tax</div>
+                            <a href="/services/finance-accounting-tax/us/tax-compliance" class="block pl-3 text-sm py-0.5 transition-colors hover:text-white" style="color: #64748B; text-decoration: none;">1065, 1120S, 1120</a>
+                          </div>
+                          <div>
+                            <a href="/services/finance-accounting-tax/us/tax-compliance" class="block text-sm font-semibold transition-colors hover:text-white" style="color: #94A3B8; text-decoration: none;">Tax Compliance</a>
+                            <a href="/services/finance-accounting-tax/us/tax-compliance" class="block pl-3 text-sm py-0.5 transition-colors hover:text-white" style="color: #64748B; text-decoration: none;">IRS Supp. Services</a>
+                          </div>
+                        </div>
+                      </li>
+
+                      {[
                         ['Sales Tax Compliance', '/services/finance-accounting-tax/us/sales-tax-compliance'],
                         ['Payroll', '/services/finance-accounting-tax/us/payroll'],
                         ['Financial Management', '/services/finance-accounting-tax/us/financial-management'],
@@ -477,7 +523,33 @@ const isActive = (href: string) => {
                     {[
                       ['Overview', '/services/finance-accounting-tax/us/overview'],
                       ['Accounting & Bookkeeping', '/services/finance-accounting-tax/us/accounting-bookkeeping'],
-                      ['Tax Compliance', '/services/finance-accounting-tax/us/tax-compliance'],
+                    ].map(([label, href]) => (
+                      <a href={href} class="block px-10 py-2 text-sm border-t" style="color: #64748B; border-color: #1E293B; text-decoration: none;">{label}</a>
+                    ))}
+
+                    <div class="border-t" style="border-color: #1E293B;">
+                      <button
+                        type="button"
+                        @click="mobileTaxServiceOpen = !mobileTaxServiceOpen"
+                        class="w-full flex items-center justify-between px-10 py-2 text-sm"
+                        style="color: #64748B;"
+                      >
+                        <span>Tax Service</span>
+                        <svg class="w-3 h-3 transition-transform duration-200" :class="mobileTaxServiceOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                      </button>
+                      <div x-show="mobileTaxServiceOpen" style="display:none; background-color: #0B1120;">
+                        <div class="px-12 py-2 text-xs font-semibold border-t" style="color: #94A3B8; border-color: #1E293B;">Individual Tax</div>
+                        <a href="/cpa-tax" class="block px-14 py-2 text-sm" style="color: #64748B; text-decoration: none;">1040 Tax</a>
+
+                        <div class="px-12 py-2 text-xs font-semibold border-t" style="color: #94A3B8; border-color: #1E293B;">Business Tax</div>
+                        <a href="/services/finance-accounting-tax/us/tax-compliance" class="block px-14 py-2 text-sm" style="color: #64748B; text-decoration: none;">1065, 1120S, 1120</a>
+
+                        <a href="/services/finance-accounting-tax/us/tax-compliance" class="block px-12 py-2 text-xs font-semibold border-t" style="color: #94A3B8; border-color: #1E293B; text-decoration: none;">Tax Compliance</a>
+                        <a href="/services/finance-accounting-tax/us/tax-compliance" class="block px-14 py-2 text-sm" style="color: #64748B; text-decoration: none;">IRS Supp. Services</a>
+                      </div>
+                    </div>
+
+                    {[
                       ['Sales Tax Compliance', '/services/finance-accounting-tax/us/sales-tax-compliance'],
                       ['Payroll', '/services/finance-accounting-tax/us/payroll'],
                       ['Financial Management', '/services/finance-accounting-tax/us/financial-management'],
