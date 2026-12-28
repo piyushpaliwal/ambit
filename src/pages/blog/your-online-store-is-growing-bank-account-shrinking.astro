@@ -1,0 +1,583 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const faqs = [
+  {
+    q: 'What do e-commerce bookkeeping services include?',
+    a: 'Recording every sale, refund, fee and expense from your store platforms, reconciling payouts to your bank, tracking inventory and cost of goods sold, and preparing monthly Profit & Loss statements, balance sheets and cash flow reports.',
+  },
+  {
+    q: 'How often should an online store update its books?',
+    a: 'At least once a month. Stores with high order volume or several sales channels benefit from weekly payout reconciliation, so fee and refund problems are caught early.',
+  },
+  {
+    q: 'When does an online seller have to collect sales tax in another state?',
+    a: 'In most states, once your sales into that state pass $100,000 in a year. A shrinking number of states also count 200 transactions. Marketplaces such as Amazon usually collect the tax on sales made through them.',
+  },
+  {
+    q: 'Will I get a Form 1099-K for my online sales?',
+    a: 'Payment platforms must send one only when your payments for goods and services exceed $20,000 and 200 transactions in a year, though some states use lower limits. All sales income is taxable whether or not you receive the form.',
+  },
+  {
+    q: 'How do I work out my break-even ad cost?',
+    a: 'Subtract product cost, shipping and payment fees from the selling price. For an $80 product with $30, $10 and $5 in those costs, the break-even ad cost is $35 per sale.',
+  },
+];
+---
+
+<Layout
+  title="Your Online Store Is Growing. So Why Is Your Bank Account Shrinking? | Ambit Blog"
+  description="More orders do not always mean more money. See how thin margins, inventory cash, platform fees and sales tax rules can hide profit — and how e-commerce bookkeeping brings it back into view."
+>
+  <Navbar />
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Your Online Store Is Growing. So Why Is Your Bank Account Shrinking?",
+    "description": "More orders do not always mean more money. Thin product margins, cash locked in inventory, small fees and sales tax rules can hide profit even while an online store grows.",
+    "datePublished": "2026-12-24",
+    "author": {
+      "@type": "Organization",
+      "name": "Ambit"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ambit",
+      "url": "https://ambitsol.co"
+    },
+    "mainEntityOfPage": "https://ambitsol.co/blog/your-online-store-is-growing-bank-account-shrinking"
+  })}></script>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  })}></script>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative overflow-hidden" style="background-color: #0F172A; min-height: 520px;">
+    <div class="absolute inset-0">
+      <img
+        src="/images/ecommerce-growth-profit-waterfall.jpg"
+        alt="Illustrative online store month showing $100,000 in sales and $8,000 in operating profit"
+        class="w-full h-full object-cover"
+        style="opacity: 0.18;"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(135deg, #0F172A 0%, #0F172A 55%, #1a4480 100%); opacity: 0.92;"></div>
+    </div>
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-[0.06] blur-3xl" style="background: #1a4480;"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-12 py-28">
+      <div class="flex items-center gap-2 mb-8 text-xs" style="color: #64748B;">
+        <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <span style="color: #94A3B8;">Ecommerce</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <span class="text-xs font-bold px-3 py-1.5 rounded-full text-white" style="background-color: #7C3AED;">Ecommerce</span>
+        <span class="text-xs" style="color: #64748B;">December 24, 2026</span>
+        <span class="w-1 h-1 rounded-full" style="background-color: #334155;"></span>
+        <span class="text-xs" style="color: #64748B;">10 min read</span>
+      </div>
+
+      <h1 class="text-3xl lg:text-5xl font-black leading-tight text-white mb-4" style="letter-spacing: -0.02em;">
+        Your Online Store Is Growing. So Why Is Your Bank Account Shrinking?
+      </h1>
+
+      <p class="text-base lg:text-lg font-semibold mb-6" style="color: #D97706;">
+        More orders do not always mean more money
+      </p>
+
+      <p class="text-lg leading-relaxed" style="color: #94A3B8; max-width: 640px;">
+        If your online store is busy but your bank balance is not growing, the answer is hiding in your numbers: thin product margins, cash locked in inventory, small fees that add up, and sales tax rules that follow you across states.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== ARTICLE BODY ===== -->
+  <section class="py-20" style="background-color: #ffffff;">
+    <div class="max-w-6xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-[minmax(0,1fr)_280px] gap-8 lg:gap-10 items-start">
+
+        <article>
+
+          <!-- Introduction -->
+          <div class="mb-8">
+            <p class="text-lg leading-relaxed mb-6" style="color: #374151;">
+              <strong style="color: #0F172A;">In short:</strong> More orders do not always mean more money. If your online store is busy but your bank balance is not growing, the answer is hiding in your numbers: thin product margins, cash locked in inventory, small fees that add up, and sales tax rules that follow you across states. Good <a href="/services/finance-accounting-tax/us/accounting-bookkeeping" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">e-commerce bookkeeping services</a> turn those hidden leaks into clear decisions.
+            </p>
+          </div>
+
+          <div class="w-12 h-1 rounded mb-12" style="background-color: #1a4480;"></div>
+
+          <!-- Story -->
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-5" style="color: #0F172A;">The store that grew every month and lost money every day</h2>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Picture a small online store in the United States. It started with a handful of products, a simple Shopify site and a big dream. Five orders a day felt like a party.
+            </p>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Then five became fifty. Fifty became a hundred. Soon hundreds of orders rolled in every week, the reviews were glowing, and the brand had real fans.
+            </p>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              And yet, every time the owner opened the business bank account, the balance looked tired. More ads went out, more inventory came in, more products went live. The money simply never seemed to stay.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              If that feels familiar, you are not alone. Online shopping keeps climbing: the <a href="https://www.census.gov/retail/ecommerce.html" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">US Census Bureau</a> reports that e-commerce made up 17.9% of all US retail sales in the third quarter of 2026, up 10.4% from a year earlier. Growth is everywhere. Profit is the part that hides.
+            </p>
+
+            <div class="p-6 rounded-2xl mb-5" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Revenue is the applause. Profit is the paycheck.
+              </p>
+            </div>
+
+            <p class="text-sm leading-relaxed italic" style="color: #64748B;">
+              Note: this is an illustrative story built from common e-commerce money problems, not a real client case.
+            </p>
+          </div>
+
+          <!-- Section 1 -->
+          <div class="mb-8">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">1</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">A $100,000 month with only $8,000 left</h2>
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              One evening, the owner closed the sales dashboard and opened the real numbers instead. One month told the whole story.
+            </p>
+          </div>
+
+          <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+            <img
+              src="/images/ecommerce-growth-profit-waterfall.jpg"
+              alt="$100,000 in sales left only $8,000 in operating profit for one month of an illustrative US online store"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+          <p class="text-xs mb-6 italic" style="color: #94A3B8;">Illustrative monthly figures, before taxes and interest.</p>
+
+          <div class="mb-12">
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              The store sold $100,000 in a month, yet only $8,000, just 8 cents of every dollar, survived as operating profit. Advertising alone took $22,000, more than everything left at the end. High sales did not mean a healthy business; they only meant a busy one.
+            </p>
+            <div class="p-6 rounded-2xl" style="background-color: #F8FAFC; border: 1.5px solid #CBD5E1;">
+              <p class="text-base font-semibold leading-relaxed" style="color: #0F172A;">
+                A busy store and a profitable store are not the same store.
+              </p>
+            </div>
+          </div>
+
+          <!-- Section 2 -->
+          <div class="mb-8">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">2</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">The $80 order that leaves only $10</h2>
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              The ads dashboard said every campaign was a winner. So the owner followed one single order from checkout to bank account, and the story changed.
+            </p>
+          </div>
+
+          <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+            <img
+              src="/images/ecommerce-growth-ad-break-even.png"
+              alt="Ads take $25 of every $80 order and the store keeps $10, compared with a $35 break-even ad cost"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+          <p class="text-xs mb-6 italic" style="color: #94A3B8;">Illustrative $80 product example.</p>
+
+          <div class="mb-12">
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              The ads screen called this sale a big win: $25 of ads brought in an $80 sale. But after paying for the product, shipping, ads and fees, only $10 reached the bank.
+            </p>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Spending $25 on ads to sell a product that costs $30 to make is already a lot. Yet many stores pay even more: in 2026, a typical online store paid about $39 in Facebook and Instagram ads for each sale (<a href="https://www.webtonic.io/blog/average-cost-per-acquisition-by-industry" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Webtonic, from Triple Whale data</a>). At $39, this order would lose $4 instead of making $10.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              So here is the one number every store owner should know: how much you can spend on ads before a sale stops making money. It is called your break-even ad cost. Take the price and subtract every cost except ads: $80 − $30 product − $10 shipping − $5 fees = $35.
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                { label: 'Spend less than $35 on ads for a sale', desc: 'you make money.' },
+                { label: 'Spend exactly $35', desc: 'you make nothing.' },
+                { label: 'Spend more than $35', desc: 'every sale loses money.' },
+              ].map(item => (
+                <div class="flex items-start gap-3 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;"><span class="font-semibold" style="color: #0F172A;">{item.label}:</span> {item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              If you don’t know your break-even ad cost, your ads are quietly spending your profit for you.
+            </p>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              That is why ads should be judged by the profit each product makes, not by total sales or clicks.
+            </p>
+          </div>
+
+          <!-- Section 3 -->
+          <div class="mb-8">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">3</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Inventory: your cash, sitting quietly on a shelf</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              To keep up with demand, the owner started buying stock in bigger batches. A few products flew off the shelves. Others sat in the warehouse for months, gathering dust and eating cash.
+            </p>
+            <div class="p-6 rounded-2xl mb-5" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Inventory is cash wearing a cardboard box.
+              </p>
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              Here is the trap: inventory is not money in the bank. Every box on a shelf is cash you have already spent and cannot use for ads, payroll or next month’s bills. And until a product sells, it is not yet an expense on your Profit & Loss statement, so your books can show a profit while your bank account runs dry.
+            </p>
+          </div>
+
+          <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+            <img
+              src="/images/ecommerce-growth-inventory-cycle.png"
+              alt="Inventory cash cycle: buy stock, stock waits, sale and shipping, platform payout, then cash in the bank"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+          <p class="text-xs mb-6 italic" style="color: #94A3B8;">The inventory cash cycle · 5 stages</p>
+
+          <div class="mb-12">
+            <p class="text-sm font-bold mb-3" style="color: #0F172A;">A healthy store watches five things every month:</p>
+            <div class="space-y-3 mb-5">
+              {[
+                'How much stock was purchased, and from which suppliers',
+                'Cost of goods sold for the products that actually sold',
+                'Slow-moving or dead stock that should be discounted or cleared',
+                'Supplier bills due, so payments do not surprise you',
+                'The value of inventory on hand at month-end',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              The IRS explains inventory and accounting-method rules in <a href="https://www.irs.gov/publications/p538" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Publication 538, Accounting Periods and Methods</a>. Clean inventory records make those rules simple to follow and your product costs easy to trust.
+            </p>
+          </div>
+
+          <!-- Section 4 -->
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">4</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Small leaks that sink big ships</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Next, the owner went line by line through a month of expenses. No single cost looked scary. Together, they told a very different story.
+            </p>
+            <div class="p-6 rounded-2xl mb-5" style="background-color: #F8FAFC; border: 1.5px solid #CBD5E1;">
+              <p class="text-base font-semibold leading-relaxed" style="color: #0F172A;">
+                Nobody goes broke on one $29 app. They go broke on twenty of them.
+              </p>
+            </div>
+            <div class="space-y-3 mb-5">
+              {[
+                'Payment processing fees taken quietly from every order',
+                'Shipping and fulfillment charges that crept up with every carrier rate change',
+                'Software subscriptions for apps nobody had opened in months',
+                'Returns and refunds, plus the return shipping nobody budgeted for',
+                'Packaging and supplies bought in a hurry at retail prices',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              The hardest part was not the costs themselves. It was that sales payouts from Shopify, Amazon, PayPal and Stripe arrived after fees were deducted, so the bank only ever showed the net amount. Without proper bookkeeping, those fees never appeared anywhere as an expense, and nobody could see how big they had grown.
+            </p>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              The IRS says good records help you track income, prepare accurate financial statements and support every item on your tax return (<a href="https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">IRS: Recordkeeping</a>). For an online store, that means recording gross sales and every fee from each platform, payment processor, ad account, supplier and bank account, not just the deposits that land.
+            </p>
+          </div>
+
+          <!-- Section 5 -->
+          <div class="mb-8">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">5</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Tax season brought three surprises</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              As the year closed, the owner sat down to prepare for taxes and found records scattered across five platforms, two bank accounts and a drawer full of receipts. Then came the questions nobody had asked all year.
+            </p>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Tax season doesn’t create problems. It reveals the ones you had all year.
+              </p>
+            </div>
+          </div>
+
+          <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+            <img
+              src="/images/ecommerce-growth-tax-checkpoints.png"
+              alt="Three tax checkpoints for online sellers: sales tax nexus, who collects the tax, and Form 1099-K"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+          <p class="text-xs mb-6 italic" style="color: #94A3B8;">Three tax checkpoints · sales tax nexus, marketplace collection, Form 1099-K</p>
+
+          <div class="mb-12">
+            <div class="space-y-4 mb-5">
+              <div class="p-5 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1a4480;">
+                <div class="text-sm font-bold mb-2" style="color: #0F172A;">Surprise 1: sales tax follows your customers</div>
+                <p class="text-sm leading-relaxed" style="color: #64748B;">
+                  Since the Supreme Court’s 2018 Wayfair decision, states can require out-of-state sellers to collect sales tax once they cross an economic nexus threshold. In most states that is $100,000 in sales into the state. A shrinking group still also counts 200 transactions; Illinois dropped that test on January 1, 2026, and Kentucky on August 1, 2026. Once you cross a line, you usually need to register, collect and file in that state.
+                </p>
+              </div>
+              <div class="p-5 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1a4480;">
+                <div class="text-sm font-bold mb-2" style="color: #0F172A;">Surprise 2: marketplaces collect, but you still need records</div>
+                <p class="text-sm leading-relaxed" style="color: #64748B;">
+                  Amazon, Etsy and similar marketplaces generally collect sales tax on sales made through them, but sales on your own Shopify site are your responsibility. States also differ on whether marketplace sales count toward your own threshold. The <a href="https://www.streamlinedsalestax.org/for-businesses/remote-sellers" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Streamlined Sales Tax remote seller page</a> is a helpful starting point.
+                </p>
+              </div>
+              <div class="p-5 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1a4480;">
+                <div class="text-sm font-bold mb-2" style="color: #0F172A;">Surprise 3: the 1099-K is not the whole story</div>
+                <p class="text-sm leading-relaxed" style="color: #64748B;">
+                  Under the One Big Beautiful Bill Act, payment platforms such as PayPal and Stripe must send a Form 1099-K only when your payments for goods and services exceed $20,000 and 200 transactions in a year, though some states use lower limits. No form does not mean no tax: every sale counts as income, and the 1099-K shows gross payments before refunds and fees, so your books must explain the difference.
+                </p>
+              </div>
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              The lesson landed hard: tax preparation does not start in March. It starts with clean books in January, February and every month after.
+            </p>
+          </div>
+
+          <!-- Section 6 -->
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">6</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">The turning point: a monthly money routine</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              The owner stopped chasing the next 100 orders and started looking after the business that already existed. Five simple habits changed everything.
+            </p>
+            <div class="space-y-4 mb-5">
+              {[
+                { title: 'Monthly bookkeeping', desc: 'Every sale, fee, refund and expense recorded and categorized, platform by platform.' },
+                { title: 'Bank and payout reconciliation', desc: 'Shopify, Amazon, PayPal and Stripe payouts matched to the bank, so gross sales and fees are both visible.' },
+                { title: 'Product-level profit', desc: 'Margin tracked per product after shipping, fees and ad cost, with the break-even ad cost known for each.' },
+                { title: 'Inventory tracking', desc: 'Purchases, cost of goods sold and slow-moving stock reviewed every month.' },
+                { title: 'Monthly reports', desc: 'A Profit & Loss statement, balance sheet and cash flow report reviewed together, in one short monthly meeting.' },
+              ].map(item => (
+                <div class="p-5 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1a4480;">
+                  <div class="text-sm font-bold mb-2" style="color: #0F172A;">{item.title}</div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              The <a href="https://www.sba.gov/business-guide/manage-your-business" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">U.S. Small Business Administration</a> offers more guidance on managing business finances.
+            </p>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              Within a few months, decisions changed. Ads were cut on products that lost money on every sale. Dead stock was cleared. Unused apps were cancelled. Sales tax registrations were sorted out before a state came asking. For the first time, the store’s growth and the bank balance started moving in the same direction.
+            </p>
+          </div>
+
+          <!-- Section 7 -->
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">E-commerce bookkeeping services from Ambit Tax & Accounting</h2>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              You built your store to sell great products, not to untangle payout reports at midnight. That part is our job.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              At Ambit Tax & Accounting, we provide <a href="/services/finance-accounting-tax/us/accounting-bookkeeping" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">e-commerce bookkeeping services</a> for US online sellers on Shopify, Amazon, Etsy, WooCommerce and more. We work in the tools you already use.
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                { label: 'Monthly e-commerce bookkeeping', desc: 'Every sale, refund, fee and expense recorded, with gross sales and platform fees shown separately.' },
+                { label: 'Payout and bank reconciliation', desc: 'Every Shopify, Amazon, PayPal and Stripe payout matched to your bank, every month.' },
+                { label: 'Product profitability reports', desc: 'Know which products make money and your break-even ad cost for each.' },
+                { label: 'Inventory and cost of goods sold', desc: 'Purchases, stock on hand and COGS tracked so your profit is real.' },
+                { label: 'Sales tax nexus monitoring', desc: 'We watch your sales by state and flag when you are close to a threshold.' },
+                { label: 'Tax-ready books', desc: 'Clean, reconciled records ready for your tax preparer, or for ours, long before the deadline.' },
+              ].map(item => (
+                <div class="flex gap-4 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: #059669;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <div>
+                    <div class="text-sm font-bold mb-1" style="color: #0F172A;">{item.label}</div>
+                    <p class="text-sm leading-relaxed" style="color: #64748B;">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div class="p-6 rounded-2xl" style="background-color: #F8FAFC; border: 1.5px solid #CBD5E1;">
+              <p class="text-sm sm:text-base leading-relaxed" style="color: #334155;">
+                Our promise is simple: every month, you will know what you earned, where it went and what to do next.
+              </p>
+            </div>
+          </div>
+
+          <!-- Conclusion -->
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">Growing sales is good. Growing profit is better.</h2>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Remember the store from the start of this story? It had more orders, more customers and a growing brand. What it lacked was not sales. It was sight.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Success in e-commerce is not only about how much money comes in. It is about knowing what each order really earns, how much cash sits on your shelves, and what you owe before anyone asks.
+            </p>
+            <p class="text-sm font-bold mb-3" style="color: #0F172A;">So here is a quick test. Can you answer these three questions today?</p>
+            <div class="space-y-3 mb-5">
+              {[
+                'What did your best-selling product actually earn per order last month, after ads and fees?',
+                'How much of your cash is tied up in unsold stock right now?',
+                'In which states are you close to a sales tax threshold?',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              If any answer is “I’m not sure”, your numbers are asking for help.
+            </p>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              Book a free 30-minute e-commerce bookkeeping review with Ambit Tax & Accounting. We will look at one month of your sales and payouts and show you exactly where your money is going.
+            </p>
+
+            <div class="mt-8 p-6 rounded-2xl" style="background-color: #F0FDF4; border: 1.5px solid #86EFAC;">
+              <h3 class="text-base font-bold mb-2" style="color: #166534;">See where your store’s money is going.</h3>
+              <p class="text-sm sm:text-base leading-relaxed mb-4" style="color: #14532D;">
+                Book a free 30-minute e-commerce bookkeeping review. We will look at one month of your sales and payouts and show you what each order really earns.
+              </p>
+              <a href="/contact" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-white rounded-lg transition-all hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+                Book a Free Consultation
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- FAQs -->
+          <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-8" style="color: #0F172A; letter-spacing: -0.02em;">Frequently asked questions about e-commerce bookkeeping</h2>
+            <div class="space-y-4">
+              {faqs.map(faq => (
+                <details class="rounded-xl border p-5" style="border-color: #E2E8F0;">
+                  <summary class="cursor-pointer font-bold" style="color: #0F172A;">{faq.q}</summary>
+                  <p class="mt-3 text-sm leading-relaxed" style="color: #64748B;">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          <!-- Sources -->
+          <div>
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">Sources</h2>
+            <div class="space-y-3">
+              {[
+                { label: 'U.S. Census Bureau: Quarterly Retail E-Commerce Sales, 3rd Quarter 2026', href: 'https://www.census.gov/retail/ecommerce.html' },
+                { label: 'IRS: Recordkeeping', href: 'https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping' },
+                { label: 'IRS Publication 538: Accounting Periods and Methods', href: 'https://www.irs.gov/publications/p538' },
+                { label: 'IRS: Form 1099-K threshold under the One, Big, Beautiful Bill reverts to $20,000 (IR-2025-107)', href: 'https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000' },
+                { label: 'Streamlined Sales Tax: Remote Sellers', href: 'https://www.streamlinedsalestax.org/for-businesses/remote-sellers' },
+                { label: 'Avalara: States eliminating economic nexus transaction thresholds', href: 'https://www.avalara.com/us/en/blog/states-eliminating-economic-nexus-transaction-thresholds.html' },
+                { label: 'U.S. Small Business Administration: Manage your business', href: 'https://www.sba.gov/business-guide/manage-your-business' },
+              ].map(source => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <a href={source.href} target="_blank" rel="noopener noreferrer" class="text-sm leading-relaxed font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">{source.label}</a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="hidden lg:block" style="position: sticky; top: 96px;">
+
+          <div class="rounded-2xl p-6 mb-6" style="background-color: #0F172A; border: 1px solid #1E293B;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">About Ambit</div>
+            <p class="text-xs leading-relaxed mb-5" style="color: #94A3B8;">
+              Ambit provides accounting, bookkeeping, and tax outsourcing services for businesses across the UK, US, and UAE. Trusted by 280+ clients with over 8 years of experience.
+            </p>
+            <a href="/contact" class="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold text-white rounded-lg transition-opacity hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+              Book Free Consultation
+            </a>
+          </div>
+
+          <div class="rounded-2xl p-6 mb-6" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">Topics</div>
+            <div class="flex flex-wrap gap-2">
+              {['Ecommerce', 'Bookkeeping', 'Inventory', 'Ad Spend', 'Sales Tax', '1099-K', 'Profit'].map(tag => (
+                <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background-color: #F5F3FF; color: #7C3AED; border: 1px solid #DDD6FE;">{tag}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-6" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">Key Takeaways</div>
+            <div class="space-y-3">
+              {[
+                'High sales can still leave a thin operating profit',
+                'Know your break-even ad cost for each product',
+                'Inventory ties up cash before it becomes an expense',
+                'Record gross sales and platform fees, not just net payouts',
+                'Watch sales tax nexus, marketplace collection and 1099-K rules',
+                'Review profit, cash and tax together every month',
+              ].map(point => (
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: #1a4480;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-xs leading-relaxed" style="color: #64748B;">{point}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="py-20" style="background-color: #0F172A;">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <p class="text-xs font-bold tracking-[0.2em] uppercase mb-4" style="color: #64748B;">Get Expert Help</p>
+      <h2 class="text-3xl lg:text-4xl font-black text-white mb-5" style="letter-spacing: -0.02em;">
+        Ready to See What Your Online Store Really Earns?
+      </h2>
+      <p class="text-base mb-10" style="color: #94A3B8;">
+        Ambit’s e-commerce bookkeeping services record sales, fees, inventory and payouts so you can see profit, cash and tax responsibilities in one monthly view.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold text-white rounded-lg transition-all hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+          Book Free Consultation
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="/blog" class="inline-flex items-center gap-2 px-8 py-4 text-sm font-semibold rounded-lg border transition-all hover:bg-white/5" style="color: #94A3B8; border-color: #334155;">
+          More Articles
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

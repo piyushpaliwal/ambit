@@ -1,0 +1,541 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const faqs = [
+  {
+    q: 'What is a W-9 form used for?',
+    a: 'A W-9 gives a business your correct name and taxpayer identification number. The business uses it to report payments to you on a Form 1099.',
+  },
+  {
+    q: 'Do I send my W-9 to the IRS?',
+    a: 'No. You give the completed W-9 to the person or business that asked for it. They keep it on file and never send it to the IRS.',
+  },
+  {
+    q: 'Is there a 2026 version of Form W-9?',
+    a: 'No. The current version is dated March 2024. Use it until the IRS releases a new revision.',
+  },
+  {
+    q: 'What happens if I don’t fill out a W-9?',
+    a: 'The payer may have to withhold 24% of your payments as backup withholding, and you may face a $50 penalty for not providing your TIN.',
+  },
+  {
+    q: 'Can I use an EIN instead of my SSN on a W-9?',
+    a: 'Yes. A sole proprietor with an EIN can enter either the SSN or the EIN. A business entity uses its EIN.',
+  },
+];
+
+const forms = [
+  ['W-9', 'US freelancers, contractors and businesses', 'Gives a client your name and TIN so it can send you a 1099'],
+  ['W-4', 'Employees', 'Tells your employer how much tax to take out of each paycheck'],
+  ['W-8BEN', 'Foreign individuals, such as a freelancer living in India working for a US client', 'Shows you are not a US person, so a W-9 does not apply'],
+  ['W-8BEN-E', 'Foreign businesses', 'The business version of the W-8BEN'],
+];
+---
+
+<Layout
+  title="W-9 Form 2026: What It Is, How to Fill It Out, and Why Your Client Wants It | Ambit Blog"
+  description="A W-9 is how a US freelancer, contractor or business gives a client its correct name and taxpayer ID. Learn who fills it out, how to complete it, and what happens if you skip it."
+>
+  <Navbar />
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "W-9 Form 2026: What It Is, How to Fill It Out, and Why Your Client Wants It",
+    "description": "A W-9 form is how a US freelancer, contractor or business gives a client its correct name and taxpayer ID number. You hand it to the client, never to the IRS.",
+    "datePublished": "2026-12-24",
+    "author": {
+      "@type": "Organization",
+      "name": "Ambit"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ambit",
+      "url": "https://ambitsol.co"
+    },
+    "mainEntityOfPage": "https://ambitsol.co/blog/w-9-form-2026"
+  })}></script>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  })}></script>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative overflow-hidden" style="background-color: #0F172A; min-height: 520px;">
+    <div class="absolute inset-0">
+      <img
+        src="/images/w9-form-explained.jpg"
+        alt="A W-9 is a name tag that helps the IRS match your income to you"
+        class="w-full h-full object-cover"
+        style="opacity: 0.18;"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(135deg, #0F172A 0%, #0F172A 55%, #1a4480 100%); opacity: 0.92;"></div>
+    </div>
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-[0.06] blur-3xl" style="background: #1a4480;"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-12 py-28">
+      <div class="flex items-center gap-2 mb-8 text-xs" style="color: #64748B;">
+        <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <span style="color: #94A3B8;">Tax & Compliance</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <span class="text-xs font-bold px-3 py-1.5 rounded-full text-white" style="background-color: #1a4480;">Tax & Compliance</span>
+        <span class="text-xs" style="color: #64748B;">December 24, 2026</span>
+        <span class="w-1 h-1 rounded-full" style="background-color: #334155;"></span>
+        <span class="text-xs" style="color: #64748B;">8 min read</span>
+      </div>
+
+      <h1 class="text-3xl lg:text-5xl font-black leading-tight text-white mb-4" style="letter-spacing: -0.02em;">
+        W-9 Form 2026: What It Is, How to Fill It Out, and Why Your Client Wants It
+      </h1>
+
+      <p class="text-base lg:text-lg font-semibold mb-6" style="color: #D97706;">
+        A W-9 isn’t a tax bill. It’s a name tag that helps the IRS match your income to you.
+      </p>
+
+      <p class="text-lg leading-relaxed" style="color: #94A3B8; max-width: 640px;">
+        You hand it to the client, never to the IRS. The client uses it to send you a Form 1099 at year-end.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== ARTICLE BODY ===== -->
+  <section class="py-20" style="background-color: #ffffff;">
+    <div class="max-w-6xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-[minmax(0,1fr)_280px] gap-8 lg:gap-10 items-start">
+
+        <article>
+
+          <div class="mb-8">
+            <p class="text-lg leading-relaxed mb-6" style="color: #374151;">
+              <strong style="color: #0F172A;">In short:</strong> A W-9 form is how a US freelancer, contractor or business gives a client its correct name and taxpayer ID number. You hand it to the client, never to the IRS. The client uses it to send you a Form 1099 at year-end, and if you skip it, the client may have to hold back 24% of every payment.
+            </p>
+          </div>
+
+          <div class="w-12 h-1 rounded mb-12" style="background-color: #1a4480;"></div>
+
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-5" style="color: #0F172A;">“Could you please send us your W-9?”</h2>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              You’ve just landed your first freelance client in the US. The price is agreed, the project is exciting, and you’re ready to start.
+            </p>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Then the email arrives: “Before we can pay you, could you please complete and return Form W-9?”
+            </p>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Suddenly the questions pile up. Is this a tax bill? Do I owe something already? Is it safe to send my Social Security number?
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Take a breath. A W-9 is one of the simplest forms in the whole US tax system, and once you understand it, you’ll fill it out in five minutes.
+            </p>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                A W-9 isn’t a tax bill. It’s a name tag that helps the IRS match your income to you.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">1</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">What is a W-9 form?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Form W-9, officially the Request for Taxpayer Identification Number and Certification, is a one-page IRS form. It lets a business collect the correct name and taxpayer identification number (TIN) of someone it pays.
+            </p>
+            <p class="text-sm font-bold mb-3" style="color: #0F172A;">On it, you give:</p>
+            <div class="space-y-3 mb-5">
+              {[
+                'Your legal name, and your business name if you have one',
+                'Your federal tax classification, such as individual or S corporation',
+                'Your address',
+                'Your TIN: a Social Security number (SSN) or an Employer Identification Number (EIN)',
+                'Your signature, confirming the details are true',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+              <img
+                src="/images/w9-form-explained.jpg"
+                alt="What a W-9 form is: legal name, tax classification, address, TIN, and signature. You never send a W-9 to the IRS."
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs italic mb-5" style="color: #94A3B8;">A W-9 gives a client your name, tax classification, address, TIN and signature. You never send it to the IRS.</p>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Here is the part most people don’t know: you never send a W-9 to the IRS. You give it to the person who asked for it, and they keep it on file. They use it later to fill out information returns, such as a Form 1099, that tell the IRS what they paid you.
+            </p>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              The official form is on the IRS page <a href="https://www.irs.gov/forms-pubs/about-form-w-9" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">About Form W-9</a>.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">2</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Who fills out a W-9, and who doesn’t</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              A W-9 is for US persons: US citizens, resident aliens and US businesses. You’ll usually be asked for one if you are a:
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                'Freelancer or independent contractor paid by a business',
+                'Consultant working for clients',
+                'Small business or LLC supplying goods or services to another business',
+                'Landlord receiving rent from a business',
+                'Bank or brokerage customer opening an account that earns interest or dividends',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              But not everyone uses a W-9. Picking the wrong form is one of the most common mix-ups:
+            </p>
+           
+            <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+              <img
+                src="/images/w9-who-fills.jpg"
+                alt="Who fills out a W-9, a W-4, a W-8BEN, and a W-8BEN-E"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs italic mb-5" style="color: #94A3B8;">Employee? Fill a W-4. Freelancer in the US? A W-9. Outside the US? A W-8.</p>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Employee? Fill a W-4. Freelancer in the US? A W-9. Outside the US? A W-8.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">3</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">How to fill out a W-9, line by line</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              The form looks official, but most freelancers only touch five or six lines. Here is what each one asks for:
+            </p>
+            <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+              <img
+                src="/images/w9-line-by-line.png"
+                alt="Form W-9, line by line: six lines to fill and three most people leave blank"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs italic mb-5" style="color: #94A3B8;">Form W-9 (Rev. March 2024), line by line. Blue marks the lines everyone completes.</p>
+            <div class="p-5 rounded-xl mb-5" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1a4480;">
+              <div class="text-sm font-bold mb-2" style="color: #0F172A;">A tip for single-member LLCs</div>
+              <p class="text-sm leading-relaxed" style="color: #64748B;">If your LLC is a disregarded entity, put your own name on line 1 and the LLC’s name on line 2. Tick the box that matches you as the owner (usually Individual/sole proprietor), and use your SSN or your own EIN, not the LLC’s.</p>
+            </div>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Line 1 and Part I must match exactly. Most W-9 problems are simply a name and a number that don’t belong together.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">4</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Is a W-9 the same as a 1099?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              No, but they are two ends of the same story. The W-9 goes from you to your client at the start. The 1099 comes from your client to you (and to the IRS) at the end of the year.
+            </p>
+            <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+              <img
+                src="/images/w9-to-1099-journey.png"
+                alt="From W-9 to 1099: six steps between the first email and your tax return"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs italic mb-5" style="color: #94A3B8;">The W-9 to 1099 journey · 6 steps. A 1099-NEC is sent if the client paid $2,000 or more by February 1, 2027.</p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              One big change for 2026: under the One Big Beautiful Bill Act, a client only has to send a Form 1099-NEC once it pays you $2,000 or more in a year, up from $600. Many clients will still ask for a W-9 from everyone, because they can’t know in January who will cross that line by December.
+            </p>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                The W-9 opens the story in January. The 1099 closes it the following year.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">5</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">What happens if you don’t send a W-9?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Ignoring a W-9 request doesn’t make taxes go away. It just makes them arrive sooner, and in a bigger bite.
+            </p>
+            <div class="p-5 rounded-xl mb-5" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1a4480;">
+              <div class="text-sm font-bold mb-2" style="color: #0F172A;">Backup withholding</div>
+              <p class="text-sm leading-relaxed" style="color: #64748B;">If you don’t give your client a correct TIN, the client may have to hold back 24% of every payment and send it straight to the IRS. Picture a $5,000 invoice: you’d receive $3,800, and $1,200 would go to the IRS before you ever saw it. You can claim it back on your tax return, but your cash is stuck for months.</p>
+            </div>
+            <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+              <img
+                src="/images/w9-backup-withholding.jpg"
+                alt="If you skip a W-9 on a $5,000 invoice, you receive $3,800 and $1,200 goes to the IRS as 24% backup withholding"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs italic mb-5" style="color: #94A3B8;">Five minutes on a W-9 can save you from waiting months for 24% of your own money.</p>
+            <p class="text-sm font-bold mb-3" style="color: #0F172A;">Penalties. Under the W-9 rules:</p>
+            <div class="space-y-3 mb-5">
+              {[
+                'Failing to give your TIN without a good reason can cost a $50 penalty each time.',
+                'Giving false information to avoid backup withholding can cost $500.',
+                'Knowingly falsifying the certification can lead to criminal penalties.',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              The IRS explains more in its page on <a href="https://www.irs.gov/businesses/small-businesses-self-employed/backup-withholding" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">backup withholding</a>.
+            </p>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Five minutes on a W-9 can save you from waiting months for 24% of your own money.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">6</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Is there a new W-9 form for 2026?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              People search for “W-9 Form 2026” every January, but there isn’t a new W-9 every year. Unlike a tax return, the W-9 only changes when the IRS revises it.
+            </p>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              The current version is dated March 2024. That revision:
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                'Made the tax classification on line 3a clearer for LLCs',
+                'Added a new line 3b, which partnerships, trusts and estates tick only when they have foreign owners and are giving the form to another partnership, trust or estate',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              A W-9 you already gave a client doesn’t expire. You only need to send a new one if your name, business name, tax classification or TIN changes, or if the client asks for an updated one. Always download the latest version from the IRS <a href="https://www.irs.gov/forms-pubs/about-form-w-9" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">About Form W-9</a> page.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">7</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Keep your W-9 safe</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              A W-9 holds your name, address and Social Security number in one place, which makes it a favorite target for scammers. Protect it like a passport.
+            </p>
+            <div class="space-y-4">
+              {[
+                { label: 'Know who is asking', desc: 'Only send a W-9 to a client or company you actually work with. A surprise W-9 request from a stranger is a red flag.' },
+                { label: 'Never send it by plain email', desc: 'Use the client’s secure upload portal, an encrypted file or a trusted e-signature tool.' },
+                { label: 'Consider an EIN', desc: 'Sole proprietors can get a free EIN from the IRS and use it on a W-9 instead of their SSN, so the SSN travels less.' },
+                { label: 'Employees shouldn’t get one', desc: 'If your employer asks for a W-9 instead of a W-4, ask why: it may mean you are being treated as a contractor.' },
+              ].map(item => (
+                <div class="flex gap-4 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: #059669;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <div>
+                    <div class="text-sm font-bold mb-1" style="color: #0F172A;">{item.label}</div>
+                    <p class="text-sm leading-relaxed" style="color: #64748B;">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">How Ambit Tax & Accounting helps</h2>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              For freelancers, a W-9 is the first step of a paper trail that ends on your tax return. For businesses, collecting and tracking W-9s from every contractor is the foundation of an accurate 1099 season.
+            </p>
+            <p class="text-sm font-bold mb-3" style="color: #0F172A;">At Ambit Tax & Accounting, our services include:</p>
+            <div class="space-y-3 mb-5">
+              {[
+                'Bookkeeping and financial record management',
+                'Accounting support for businesses',
+                'Payroll and contractor payment records, including keeping contractor W-9s organized',
+                'Financial reporting',
+                'Tax preparation support for freelancers and businesses',
+              ].map(item => (
+                <div class="flex gap-4 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: #059669;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              Our <a href="/services/finance-accounting-tax/us/tax-compliance" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">tax compliance services</a> and <a href="/services/finance-accounting-tax/us/accounting-bookkeeping" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">bookkeeping support</a> keep contractor paperwork and year-end filings organized. Businesses collecting W-9s can also read <a href="/blog/contractor-payments-done-right" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Contractor Payments Done Right</a>.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">Quick check before you go</h2>
+            <div class="space-y-3 mb-5">
+              {[
+                'Do you have a signed W-9 on file for every contractor you paid this year?',
+                'As a freelancer, do you know which clients will send you a 1099 for 2026?',
+                'Is your W-9 information still correct after any name, business or address change?',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              If any answer makes you pause, we can help.
+            </p>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              Connect with Ambit Tax & Accounting to keep your contractor paperwork, books and tax filings organized all year.
+            </p>
+
+            <div class="mt-8 p-6 rounded-2xl" style="background-color: #F0FDF4; border: 1.5px solid #86EFAC;">
+              <h3 class="text-base font-bold mb-2" style="color: #166534;">Keep your W-9s and 1099s organized all year.</h3>
+              <p class="text-sm sm:text-base leading-relaxed mb-4" style="color: #14532D;">
+                Connect with Ambit Tax & Accounting to keep your contractor paperwork, books and tax filings organized all year.
+              </p>
+              <a href="/contact" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-white rounded-lg transition-all hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+                Book a Free Consultation
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-8" style="color: #0F172A; letter-spacing: -0.02em;">Frequently asked questions about Form W-9</h2>
+            <div class="space-y-4">
+              {faqs.map(faq => (
+                <details class="rounded-xl border p-5" style="border-color: #E2E8F0;">
+                  <summary class="cursor-pointer font-bold" style="color: #0F172A;">{faq.q}</summary>
+                  <p class="mt-3 text-sm leading-relaxed" style="color: #64748B;">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">Sources</h2>
+            <div class="space-y-3">
+              {[
+                { label: 'IRS: About Form W-9', href: 'https://www.irs.gov/forms-pubs/about-form-w-9' },
+                { label: 'IRS: Instructions for the Requester of Form W-9', href: 'https://www.irs.gov/instructions/iw9' },
+                { label: 'IRS: Backup withholding', href: 'https://www.irs.gov/businesses/small-businesses-self-employed/backup-withholding' },
+                { label: 'IRS: Forms and associated taxes for independent contractors', href: 'https://www.irs.gov/businesses/small-businesses-self-employed/forms-and-associated-taxes-for-independent-contractors' },
+                { label: 'EY: IRS finalizes revised Form W-9 (March 2024)', href: 'https://taxnews.ey.com/news/2024-0584' },
+                { label: 'Patriot Software: 1099 reporting threshold rises to $2,000 for 2026', href: 'https://www.patriotsoftware.com/blog/accounting/1099-reporting-threshold/' },
+              ].map(source => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <a href={source.href} target="_blank" rel="noopener noreferrer" class="text-sm leading-relaxed font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">{source.label}</a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </article>
+
+        <aside class="hidden lg:block" style="position: sticky; top: 96px;">
+          <div class="rounded-2xl p-6 mb-6" style="background-color: #0F172A; border: 1px solid #1E293B;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">About Ambit</div>
+            <p class="text-xs leading-relaxed mb-5" style="color: #94A3B8;">
+              Ambit provides accounting, bookkeeping, and tax outsourcing services for businesses across the UK, US, and UAE. Trusted by 280+ clients with over 8 years of experience.
+            </p>
+            <a href="/contact" class="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold text-white rounded-lg transition-opacity hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+              Book Free Consultation
+            </a>
+          </div>
+
+          <div class="rounded-2xl p-6 mb-6" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">Topics</div>
+            <div class="flex flex-wrap gap-2">
+              {['Form W-9', '1099-NEC', 'Backup Withholding', 'EIN', 'W-4', 'W-8BEN'].map(tag => (
+                <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background-color: #EFF6FF; color: #1a4480; border: 1px solid #BFDBFE;">{tag}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-6" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">Key Takeaways</div>
+            <div class="space-y-3">
+              {[
+                'A W-9 gives a client your name and TIN; you never send it to the IRS',
+                'US freelancers and businesses use a W-9; employees use a W-4; people outside the US use a W-8',
+                'Line 1 and the TIN in Part I must match',
+                'Missing a W-9 can trigger 24% backup withholding',
+                'The current W-9 is the March 2024 revision',
+                'For 2026, a 1099-NEC is required once payments reach $2,000',
+              ].map(point => (
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: #1a4480;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-xs leading-relaxed" style="color: #64748B;">{point}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20" style="background-color: #0F172A;">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <p class="text-xs font-bold tracking-[0.2em] uppercase mb-4" style="color: #64748B;">Get Expert Help</p>
+      <h2 class="text-3xl lg:text-4xl font-black text-white mb-5" style="letter-spacing: -0.02em;">
+        Ready to Keep Your W-9s and 1099s Organized?
+      </h2>
+      <p class="text-base mb-10" style="color: #94A3B8;">
+        Ambit helps freelancers and businesses keep contractor paperwork, books and tax filings organized all year.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold text-white rounded-lg transition-all hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+          Book Free Consultation
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="/blog" class="inline-flex items-center gap-2 px-8 py-4 text-sm font-semibold rounded-lg border transition-all hover:bg-white/5" style="color: #94A3B8; border-color: #334155;">
+          More Articles
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

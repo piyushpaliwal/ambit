@@ -1,0 +1,749 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const faqs = [
+  {
+    q: 'What is a 1040 tax form?',
+    a: 'Form 1040 is the US Individual Income Tax Return. Individuals use it to report a year’s income to the IRS, claim deductions and credits, and work out whether they get a refund or owe tax.',
+  },
+  {
+    q: 'What is the standard deduction for 2026?',
+    a: 'For tax year 2026, it is $16,100 for single filers, $32,200 for married couples filing jointly, and $24,150 for heads of household.',
+  },
+  {
+    q: 'When is the 2026 Form 1040 due?',
+    a: 'The 2026 Form 1040 is due April 15, 2027. Filing Form 4868 by that date extends the filing deadline to October 15, 2027, but not the deadline to pay.',
+  },
+  {
+    q: 'Who can use Form 1040-SR?',
+    a: 'Taxpayers who are 65 or older by the end of the tax year can use Form 1040-SR. It follows the same rules as Form 1040 but has larger print.',
+  },
+  {
+    q: 'What is Schedule 1-A?',
+    a: 'Schedule 1-A is a new schedule for Form 1040 used to claim the deductions for qualified tips, overtime, car loan interest and the enhanced deduction for seniors.',
+  },
+  {
+    q: 'Who files Form 1040-NR instead of Form 1040?',
+    a: 'Nonresident aliens file Form 1040-NR. Those engaged in a US trade or business, including students on F, J, M or Q visas, must file it even if they had no income or their income is exempt under a tax treaty.',
+  },
+];
+
+const documents = [
+  ['Form W-2', 'Wages from an employer and the tax already withheld'],
+  ['Form 1099-NEC', 'Pay for freelance or contract work (sent when payments reach $2,000 for 2026, up from $600)'],
+  ['Form 1099-K', 'Payments received through apps and platforms such as PayPal or Stripe (above $20,000 and 200 transactions)'],
+  ['Form 1099-INT', 'Interest from banks'],
+  ['Form 1099-DIV', 'Dividends from investments'],
+  ['Form 1099-B', 'Sales of stocks, funds and other investments'],
+  ['Form 1099-R', 'Pensions, annuities and retirement account withdrawals'],
+  ['Form SSA-1099', 'Social Security benefits'],
+  ['Form 1098', 'Mortgage interest you paid'],
+  ['Form 1098-E and 1098-T', 'Student loan interest and college tuition'],
+  ['Form 1095-A', 'Health insurance bought through the Marketplace'],
+  ['Business records', 'Income and expenses for self-employed work'],
+];
+
+const statuses = [
+  ['Single', 'Unmarried, divorced or legally separated on December 31', 'The default if no other status fits'],
+  ['Married filing jointly', 'Married couples who combine their income on one return', 'Usually the lowest tax for couples, and the largest standard deduction'],
+  ['Married filing separately', 'Married couples who each file their own return', 'Often means more tax and the loss of some credits, but can help in special cases'],
+  ['Head of household', 'Unmarried people who pay more than half the cost of keeping a home for a qualifying person, such as a child', 'A bigger standard deduction and lower tax than Single'],
+  ['Qualifying surviving spouse', 'A widow or widower whose spouse died in one of the two previous years and who has a dependent child at home', 'Keeps the married filing jointly deduction and brackets for up to two years'],
+];
+
+const deductions = [
+  ['Single or married filing separately', '$15,750', '$16,100'],
+  ['Married filing jointly', '$31,500', '$32,200'],
+  ['Head of household', '$23,625', '$24,150'],
+];
+
+const nrRules = [
+  ['1. Indian students can take the standard deduction', 'Most nonresidents can’t claim the standard deduction. Students and business apprentices from India can, under Article 21(2) of the US-India tax treaty.', 'It covers students and business apprentices only. An Indian on an H-1B filing 1040-NR can’t use it.'],
+  ['2. Bank deposit interest is not taxable', 'Interest on deposits with a US bank, savings and loan, credit union or insurance company is not taxed for nonresidents.', 'Only if it isn’t connected with a US trade or business. It’s also why nonresidents shouldn’t give a W-9 to their US bank.'],
+  ['3. Gains from selling stocks are usually not taxable', 'A nonresident who was in the US for less than 183 days during the year generally pays no US tax on capital gains, such as profits from selling shares.', 'If you were in the US for 183 days or more that year, the gains are taxed at a flat 30%. That rule still applies to students, even though they stay nonresidents, so a student living in the US all year will usually pay it.'],
+  ['4. US dividends are taxed at the treaty rate, not 30%', 'Dividends from US companies are taxed at a flat 30% for nonresidents, with no deductions, unless a tax treaty lowers the rate. Under the US-India treaty, an Indian individual pays 25% instead of 30%.', 'The treaty rate is still 25%, not a small one, and it applies no matter how many days you spent in the US. To get it, give your broker a Form W-8BEN claiming the treaty; otherwise 30% is taken out.'],
+];
+---
+
+<Layout
+  title="Form 1040 Explained: The One Form That Tells the IRS Your Whole Year | Ambit Blog"
+  description="Form 1040 is the main US federal income tax return for individuals. Learn who files it, how it works, 2026 standard deductions, Schedule 1-A, and when Form 1040-NR applies."
+>
+  <Navbar />
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Form 1040 Explained: The One Form That Tells the IRS Your Whole Year",
+    "description": "Form 1040 is the main US federal income tax return for individuals. It adds up income, subtracts deductions, works out tax, and shows whether you get a refund or owe more.",
+    "datePublished": "2026-12-24",
+    "author": {
+      "@type": "Organization",
+      "name": "Ambit"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ambit",
+      "url": "https://ambitsol.co"
+    },
+    "mainEntityOfPage": "https://ambitsol.co/blog/form-1040-explained"
+  })}></script>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  })}></script>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative overflow-hidden" style="background-color: #0F172A; min-height: 520px;">
+    <div class="absolute inset-0">
+      <img
+        src="/images/form-1040-w9-explained.png"
+        alt="Form W-9 explained for Form 1040 filing"
+        class="w-full h-full object-cover"
+        style="opacity: 0.18;"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(135deg, #0F172A 0%, #0F172A 55%, #1a4480 100%); opacity: 0.92;"></div>
+    </div>
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-[0.06] blur-3xl" style="background: #1a4480;"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-12 py-28">
+      <div class="flex items-center gap-2 mb-8 text-xs" style="color: #64748B;">
+        <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <span style="color: #94A3B8;">Tax & Compliance</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <span class="text-xs font-bold px-3 py-1.5 rounded-full text-white" style="background-color: #1a4480;">Tax & Compliance</span>
+        <span class="text-xs" style="color: #64748B;">December 24, 2026</span>
+        <span class="w-1 h-1 rounded-full" style="background-color: #334155;"></span>
+        <span class="text-xs" style="color: #64748B;">12 min read</span>
+      </div>
+
+      <h1 class="text-3xl lg:text-5xl font-black leading-tight text-white mb-4" style="letter-spacing: -0.02em;">
+        Form 1040 Explained: The One Form That Tells the IRS Your Whole Year
+      </h1>
+
+      <p class="text-base lg:text-lg font-semibold mb-6" style="color: #D97706;">
+        Every January tax document is a puzzle piece. Form 1040 is the picture.
+      </p>
+
+      <p class="text-lg leading-relaxed" style="color: #94A3B8; max-width: 640px;">
+        Form 1040 adds up everything you earned, subtracts what the law lets you subtract, works out your tax, and tells you whether you get a refund or owe more.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== ARTICLE BODY ===== -->
+  <section class="py-20" style="background-color: #ffffff;">
+    <div class="max-w-6xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-[minmax(0,1fr)_280px] gap-8 lg:gap-10 items-start">
+
+        <article>
+
+          <div class="mb-8">
+            <p class="text-lg leading-relaxed mb-6" style="color: #374151;">
+              <strong style="color: #0F172A;">In short:</strong> Form 1040 is the main US federal income tax return for individuals. It adds up everything you earned in a year, subtracts what the law lets you subtract, works out your tax, and tells you whether you get a refund or owe more. For tax year 2026, you file it in 2027, and the deadline is April 15, 2027.
+            </p>
+          </div>
+
+          <div class="w-12 h-1 rounded mb-12" style="background-color: #1a4480;"></div>
+
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-5" style="color: #0F172A;">A pile of forms and one big question</h2>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              It is January. Your employer has sent a W-2. Your bank has emailed a 1099-INT. Your brokerage app has a 1099-B waiting, and maybe PayPal sent something too.
+            </p>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              The envelopes pile up on the kitchen table, and one question sits on top of them all: where does all of this go?
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              For almost every individual taxpayer in the United States, the answer is the same single form: Form 1040. Understand that one form, and the whole pile suddenly makes sense.
+            </p>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Every tax document you receive in January is really a puzzle piece. Form 1040 is the picture on the box.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">1</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">What is a 1040 tax form?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Form 1040, officially the U.S. Individual Income Tax Return, is the form individuals use to report a year’s income to the IRS and settle up their federal income tax. Think of it as your financial report card for the year.
+            </p>
+            <p class="text-sm font-bold mb-3" style="color: #0F172A;">On one form, it works out:</p>
+            <div class="space-y-3 mb-5">
+              {[
+                'Total income from every source',
+                'Adjusted gross income (AGI), after certain adjustments',
+                'Taxable income, after your deduction',
+                'Your tax, then any credits that cut it down',
+                'What you already paid through paycheck withholding or estimated payments',
+                'The final answer: a refund, or a balance you still owe',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              The official form and instructions live on the IRS page <a href="https://www.irs.gov/forms-pubs/about-form-1040" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">About Form 1040</a>.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">2</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Who needs to file Form 1040?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Most people who earn money in the US will meet Form 1040 sooner or later. It is used by:
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                'Employees paid wages or salary',
+                'Freelancers, gig workers and small business owners, who report business income on Schedule C',
+                'Investors with interest, dividends or capital gains',
+                'Retirees receiving pensions, IRA withdrawals or taxable Social Security',
+                'Landlords and side hustlers with income from rentals or other activities',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Do you have to file? It depends on whether you are a US resident or a nonresident for tax purposes.
+            </p>
+            <div class="space-y-4 mb-5">
+              <div class="p-5 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1a4480;">
+                <div class="text-sm font-bold mb-2" style="color: #0F172A;">US citizens and resident aliens (Form 1040)</div>
+                <p class="text-sm leading-relaxed" style="color: #64748B;">File a return every year, irrespective of your income. Whether your income is above or below the standard deduction, you should file.</p>
+              </div>
+              <div class="p-5 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1a4480;">
+                <div class="text-sm font-bold mb-2" style="color: #0F172A;">Nonresident aliens (Form 1040-NR)</div>
+                <p class="text-sm leading-relaxed" style="color: #64748B;">The income test doesn’t protect you. If you were engaged in a trade or business in the US during the year, you must file Form 1040-NR even if you had no income from it, or your income is exempt under a tax treaty. Students, teachers and trainees on F, J, M or Q visas are treated as engaged in a US trade or business. More on 1040-NR below.</p>
+              </div>
+            </div>
+            <p class="text-sm font-bold mb-3" style="color: #0F172A;">Why you should file every year:</p>
+            <div class="space-y-3 mb-5">
+              {[
+                { label: 'Get your money back', desc: 'If tax was taken out of your paycheck, filing is the only way to get it refunded.' },
+                { label: 'Claim refundable credits', desc: 'Credits such as the Earned Income Tax Credit can pay you even if you owe no tax, but only if you file.' },
+                { label: 'Keep a clean record', desc: 'A filed return is proof of income for visas, loans, rentals and future tax questions, and it starts the clock on how long the IRS can review that year.' },
+                { label: 'Avoid surprises', desc: 'Side income, a 1099 you forgot, or health insurance help from the Marketplace can create a filing requirement you didn’t expect.' },
+              ].map(item => (
+                <div class="flex gap-4 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: #059669;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <div>
+                    <div class="text-sm font-bold mb-1" style="color: #0F172A;">{item.label}</div>
+                    <p class="text-sm leading-relaxed" style="color: #64748B;">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div class="p-6 rounded-2xl mb-5" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">If you earned anything, file.</p>
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              And even when you don’t have to file, it can pay to: filing is the only way to get back tax that was withheld from your paycheck, or to claim refundable credits.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">3</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Documents you need before you start</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Gather these before you prepare your return. Not everyone gets every form; you only need the ones that match your income and expenses.
+            </p>
+            <div class="overflow-x-auto mb-5 rounded-2xl border" style="border-color: #E2E8F0;">
+              <table class="w-full text-sm" style="border-collapse: collapse;">
+                <thead>
+                  <tr style="background: #F1F5F9; color: #0F172A;">
+                    <th class="p-4 text-left">Document</th>
+                    <th class="p-4 text-left">What it shows</th>
+                  </tr>
+                </thead>
+                <tbody style="color: #475569;">
+                  {documents.map(([doc, meaning]) => (
+                    <tr>
+                      <td class="p-4 border-t font-semibold" style="border-color: #E2E8F0; color: #0F172A;">{doc}</td>
+                      <td class="p-4 border-t" style="border-color: #E2E8F0;">{meaning}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              A missing form doesn’t mean missing income. If you were paid, it belongs on your return, with or without a 1099.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Freelancers and contractors often start with Form W-9. It is not a tax bill. It gives a client your legal name and taxpayer identification number so the income can be matched to you, and you never send a W-9 to the IRS.
+            </p>
+            <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+              <img
+                src="/images/form-1040-w9-explained.png"
+                alt="What is a W-9 form: a name tag with legal name, tax classification, address, TIN, and signature, never sent to the IRS"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs mb-6 italic" style="color: #94A3B8;">Form W-9 · the details a client needs before a 1099 can be issued</p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              If a client does not have a correct W-9, backup withholding can take 24% of a payment before you see it. On a $5,000 invoice, that is $1,200 held back, and you would receive $3,800.
+            </p>
+            <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+              <img
+                src="/images/form-1040-w9-backup-withholding.png"
+                alt="What happens without a W-9: 24% backup withholding on a $5,000 invoice leaves $3,800, plus $50 and $500 penalties"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs italic" style="color: #94A3B8;">Backup withholding · 24% when a correct TIN is missing</p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">4</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">How Form 1040 works, step by step</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Form 1040 looks long, but it is really one simple journey: start with everything you earned, subtract what the law allows, work out the tax, then compare it with what you already paid.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Along the way, the form also asks for your personal details and filing status (explained in the next section). Extra details go on schedules: Schedule C for business income, Schedule A for itemized deductions, and the new Schedule 1-A for the tips, overtime, car loan and senior deductions.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Schedule C starts from business profit, not from the sales dashboard. An online store can sell $100,000 in a month and still have only $8,000 left as operating profit after refunds, product costs, ads, shipping, fees and other expenses.
+            </p>
+            <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+              <img
+                src="/images/form-1040-schedule-c-profit.png"
+                alt="$100,000 in sales left only $8,000 in operating profit for one month of an illustrative US online store"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs italic" style="color: #94A3B8;">Illustrative monthly figures, before taxes and interest. Business income on Form 1040 follows profit, not gross sales.</p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">5</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">The five filing statuses, explained</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Your filing status is one of the first choices on Form 1040, and one of the most important. It sets your standard deduction, your tax brackets and which credits you can claim. There are five:
+            </p>
+            <div class="overflow-x-auto mb-5 rounded-2xl border" style="border-color: #E2E8F0;">
+              <table class="w-full text-sm" style="border-collapse: collapse;">
+                <thead>
+                  <tr style="background: #F1F5F9; color: #0F172A;">
+                    <th class="p-4 text-left">Filing status</th>
+                    <th class="p-4 text-left">Who it is for</th>
+                    <th class="p-4 text-left">Good to know</th>
+                  </tr>
+                </thead>
+                <tbody style="color: #475569;">
+                  {statuses.map(([status, who, note]) => (
+                    <tr>
+                      <td class="p-4 border-t font-semibold" style="border-color: #E2E8F0; color: #0F172A;">{status}</td>
+                      <td class="p-4 border-t" style="border-color: #E2E8F0;">{who}</td>
+                      <td class="p-4 border-t" style="border-color: #E2E8F0;">{note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-sm font-bold mb-3" style="color: #0F172A;">Two simple rules help:</p>
+            <div class="space-y-3 mb-5">
+              {[
+                { label: 'December 31 decides', desc: 'Your marital status on the last day of the year counts for the whole year.' },
+                { label: 'If more than one fits, pick the one with the lowest tax', desc: 'That is usually Married filing jointly for couples, and Head of household for single parents.' },
+              ].map(item => (
+                <div class="flex items-start gap-3 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;"><span class="font-semibold" style="color: #0F172A;">{item.label}.</span> {item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              The same income can owe very different tax, just because of one checkbox at the top of the form.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">6</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">The standard deduction: the easiest money you’ll ever save</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Before any tax is worked out, you get to subtract a deduction from your income. You choose one of two roads:
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                { label: 'The standard deduction', desc: 'a fixed amount set by law, with no receipts needed.' },
+                { label: 'Itemized deductions', desc: 'adding up real expenses such as mortgage interest, state and local taxes and charitable gifts, on Schedule A.' },
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;"><span class="font-semibold" style="color: #0F172A;">{item.label}:</span> {item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              You take whichever is bigger. Most people take the standard deduction, and the One Big Beautiful Bill Act raised it:
+            </p>
+            <div class="overflow-x-auto mb-4 rounded-2xl border" style="border-color: #E2E8F0;">
+              <table class="w-full text-sm" style="border-collapse: collapse;">
+                <thead>
+                  <tr style="background: #F1F5F9; color: #0F172A;">
+                    <th class="p-4 text-left">Filing status</th>
+                    <th class="p-4 text-right">Tax year 2025 (filed in 2026)</th>
+                    <th class="p-4 text-right">Tax year 2026 (filed in 2027)</th>
+                  </tr>
+                </thead>
+                <tbody style="color: #475569;">
+                  {deductions.map(([status, y2025, y2026]) => (
+                    <tr>
+                      <td class="p-4 border-t font-semibold" style="border-color: #E2E8F0; color: #0F172A;">{status}</td>
+                      <td class="p-4 border-t text-right" style="border-color: #E2E8F0;">{y2025}</td>
+                      <td class="p-4 border-t text-right font-semibold" style="border-color: #E2E8F0; color: #1a4480;">{y2026}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-sm leading-relaxed mb-5" style="color: #64748B;">
+              Source: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">IRS, tax year 2026 inflation adjustments</a>. People who are 65 or older, or blind, get an extra amount on top.
+            </p>
+            <div class="p-6 rounded-2xl" style="background-color: #F8FAFC; border: 1.5px solid #CBD5E1;">
+              <p class="text-base font-semibold leading-relaxed" style="color: #0F172A;">
+                Your filing status is not a formality. It decides your deduction, your tax brackets and which credits you can claim.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">7</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Four new deductions most people haven’t heard of yet</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              The One Big Beautiful Bill Act added four new deductions, claimed on a brand-new form called Schedule 1-A. The best part: you can take them whether you use the standard deduction or itemize.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Each one has conditions and shrinks at higher incomes, so check the <a href="https://www.irs.gov/node/157821" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">IRS Schedule 1-A guide</a> or ask a tax professional before you count on it.
+            </p>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                New laws don’t help you unless someone puts them on your return.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">8</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Form 1040 vs Form 1040-SR</h2>
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              Form 1040-SR is a senior-friendly version of the same return, for people who are 65 or older by the end of the tax year. It has larger print and a printed standard deduction chart. It uses the same schedules, the same rules and the same instructions, and the tax comes out exactly the same. Choosing it is optional.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">9</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Form 1040-NR: four rules every Indian on a US visa should know</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              If you are not a US citizen and haven’t passed the green card test or the substantial presence test, the IRS treats you as a nonresident alien. Students on F-1 or J-1 visas are usually nonresidents for their first five calendar years in the US. Nonresidents don’t file Form 1040. They file Form 1040-NR, which taxes only US-source income and income connected with a US trade or business.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              The form you give a client or broker also changes with that status. Employees fill out a W-4. US freelancers fill out a W-9. A foreign individual generally uses Form W-8BEN, and a foreign business uses Form W-8BEN-E.
+            </p>
+        
+            <p class="text-xs mb-6 italic" style="color: #94A3B8;">Employee? Fill a W-4. Freelancer in the US? A W-9. Outside the US? A W-8.</p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              For Indians filing 1040-NR, four rules can save real money, but each one comes with a condition:
+            </p>
+            <div class="space-y-4 mb-5">
+              {nrRules.map(([rule, meaning, watch]) => (
+                <div class="p-5 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-left: 3px solid #1a4480;">
+                  <div class="text-sm font-bold mb-2" style="color: #0F172A;">{rule}</div>
+                  <p class="text-sm leading-relaxed mb-2" style="color: #64748B;">{meaning}</p>
+                  <p class="text-sm leading-relaxed" style="color: #475569;"><span class="font-semibold" style="color: #0F172A;">Watch out:</span> {watch}</p>
+                </div>
+              ))}
+            </div>
+            <div class="p-6 rounded-2xl mb-5" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                On a visa? The right form isn’t a formality. It decides which income is taxed at all.
+              </p>
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              The IRS explains these rules in <a href="https://www.irs.gov/publications/p519" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Publication 519, U.S. Tax Guide for Aliens</a>, <a href="https://www.irs.gov/individuals/international-taxpayers/taxation-of-nonresident-aliens" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Taxation of nonresident aliens</a>, <a href="https://www.irs.gov/individuals/international-taxpayers/nontaxable-types-of-interest-income-for-nonresident-aliens" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Nontaxable interest income for nonresident aliens</a> and <a href="https://www.irs.gov/individuals/international-taxpayers/the-taxation-of-capital-gains-of-nonresident-students-scholars-and-employees-of-foreign-governments" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Capital gains of nonresident students and scholars</a>.
+            </p>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              For dividends, see the IRS pages on <a href="https://www.irs.gov/individuals/international-taxpayers/fixed-determinable-annual-periodical-fdap-income" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Fixed, determinable, annual or periodical (FDAP) income</a> and <a href="https://www.irs.gov/individuals/international-taxpayers/tax-treaty-tables" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Tax treaty tables</a> (Table 1, India row).
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">10</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Tax year vs filing year: which 1040 do I use?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              This trips up more people than you’d think. The year on the form is the year you earned the money, not the year you file.
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                '2025 Form 1040: income from January to December 2025, filed in 2026.',
+                '2026 Form 1040: income from January to December 2026, filed in 2027.',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-sm font-bold mb-3" style="color: #0F172A;">For the 2026 tax year, three dates matter:</p>
+            <div class="space-y-3 mb-5">
+              {[
+                { label: 'April 15, 2027', desc: 'the deadline to file and pay.' },
+                { label: 'April 15, 2027', desc: 'also the last day to request an extension with Form 4868.' },
+                { label: 'October 15, 2027', desc: 'the extended filing deadline. An extension gives more time to file, not to pay; tax owed is still due in April.' },
+              ].map(item => (
+                <div class="flex items-start gap-3 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;"><span class="font-semibold" style="color: #0F172A;">{item.label}:</span> {item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              Always download the right year’s form from the <a href="https://www.irs.gov/forms-instructions" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">IRS Forms and Publications page</a>.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">11</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Eight mistakes that slow down refunds</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Small slips cause most tax headaches. Check for these before you press submit:
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                'A typo in a name or Social Security number. It must match the Social Security card exactly.',
+                'The wrong filing status. It changes your deduction, your brackets and your credits.',
+                'A forgotten income source. That side job, the interest from a savings account, the stock you sold. The IRS gets copies of your 1099s.',
+                'Assuming “no 1099” means “no tax”. Income is taxable whether or not a form arrives.',
+                'Skipping the new deductions. Tips, overtime, car loan interest and the senior deduction are easy to miss in their first years.',
+                'Thinking “no tax on tips” means “don’t report tips”. You still report tips as income, then take the deduction on Schedule 1-A.',
+                'A wrong bank account number. The IRS has moved away from paper refund checks for most people, so a wrong digit can hold up your refund.',
+                'Not checking withholding. The tax withheld on your W-2s and 1099s must match what you enter.',
+              ].map((item, index) => (
+                <div class="flex gap-4 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-black text-white" style="background-color: #1a4480;">{index + 1}</div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <div class="p-6 rounded-2xl" style="background-color: #F8FAFC; border: 1.5px solid #CBD5E1;">
+              <p class="text-base font-semibold leading-relaxed" style="color: #0F172A;">
+                The IRS doesn’t reward speed. It rewards accuracy.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">How Ambit Tax & Accounting helps</h2>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              A tax return is only as good as the records behind it. When your income, expenses and documents are organized all year, April becomes a formality instead of a fire drill.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              At Ambit Tax & Accounting, we help individuals and businesses with:
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                'Tax preparation support, including the new Schedule 1-A deductions',
+                'Bookkeeping and accounting for freelancers and small businesses',
+                'Financial reporting, so your numbers are ready when the forms arrive',
+                'Payroll support',
+                'Business expense tracking for Schedule C filers',
+                'Financial record management all year round',
+              ].map(item => (
+                <div class="flex gap-4 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: #059669;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              Our <a href="/services/finance-accounting-tax/us/tax-compliance" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">tax compliance services</a> and <a href="/services/finance-accounting-tax/us/accounting-bookkeeping" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">bookkeeping support</a> keep those records ready before the forms arrive.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">Before you go: a two-minute check</h2>
+            <div class="space-y-3 mb-5">
+              {[
+                'Do you know which filing status you’ll use for 2026?',
+                'Have you listed every place you earned money this year, even small side income?',
+                'Do you know whether tips, overtime, a new car loan or your age could get you one of the new deductions?',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              If any answer is “not sure”, that is exactly where we come in.
+            </p>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              Connect with Ambit Tax & Accounting today to get your 2026 Form 1040 prepared accurately, on time and without the stress.
+            </p>
+
+            <div class="mt-8 p-6 rounded-2xl" style="background-color: #F0FDF4; border: 1.5px solid #86EFAC;">
+              <h3 class="text-base font-bold mb-2" style="color: #166534;">Get your 2026 Form 1040 ready before April.</h3>
+              <p class="text-sm sm:text-base leading-relaxed mb-4" style="color: #14532D;">
+                Connect with Ambit Tax & Accounting to prepare your return accurately, on time and without the stress.
+              </p>
+              <a href="/contact" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-white rounded-lg transition-all hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+                Book a Free Consultation
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-8" style="color: #0F172A; letter-spacing: -0.02em;">Frequently asked questions about Form 1040</h2>
+            <div class="space-y-4">
+              {faqs.map(faq => (
+                <details class="rounded-xl border p-5" style="border-color: #E2E8F0;">
+                  <summary class="cursor-pointer font-bold" style="color: #0F172A;">{faq.q}</summary>
+                  <p class="mt-3 text-sm leading-relaxed" style="color: #64748B;">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">Sources</h2>
+            <div class="space-y-3">
+              {[
+                { label: 'IRS: About Form 1040', href: 'https://www.irs.gov/forms-pubs/about-form-1040' },
+                { label: 'IRS: Instructions for Form 1040', href: 'https://www.irs.gov/instructions/i1040gi' },
+                { label: 'IRS: Tax year 2026 inflation adjustments, including the One, Big, Beautiful Bill (IR-2025-103)', href: 'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill' },
+                { label: 'IRS: Schedule 1-A, Additional Deductions', href: 'https://www.irs.gov/node/157821' },
+                { label: 'IRS: Form 1099-K threshold reverts to $20,000 (IR-2025-107)', href: 'https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000' },
+                { label: 'IRS: Forms and Publications', href: 'https://www.irs.gov/forms-instructions' },
+                { label: 'Patriot Software: 1099 reporting threshold rises to $2,000 for 2026', href: 'https://www.patriotsoftware.com/blog/accounting/1099-reporting-threshold/' },
+                { label: 'IRS: Publication 519, U.S. Tax Guide for Aliens', href: 'https://www.irs.gov/publications/p519' },
+                { label: 'IRS: Taxation of nonresident aliens', href: 'https://www.irs.gov/individuals/international-taxpayers/taxation-of-nonresident-aliens' },
+                { label: 'IRS: Nonresident, figuring your tax (standard deduction and India treaty)', href: 'https://www.irs.gov/node/125' },
+                { label: 'IRS: Nontaxable types of interest income for nonresident aliens', href: 'https://www.irs.gov/individuals/international-taxpayers/nontaxable-types-of-interest-income-for-nonresident-aliens' },
+                { label: 'IRS: The taxation of capital gains of nonresident students, scholars and employees of foreign governments', href: 'https://www.irs.gov/individuals/international-taxpayers/the-taxation-of-capital-gains-of-nonresident-students-scholars-and-employees-of-foreign-governments' },
+                { label: 'IRS: Fixed, determinable, annual or periodical (FDAP) income', href: 'https://www.irs.gov/individuals/international-taxpayers/fixed-determinable-annual-periodical-fdap-income' },
+                { label: 'IRS: Tax treaty tables, Table 1', href: 'https://www.irs.gov/individuals/international-taxpayers/tax-treaty-tables' },
+              ].map(source => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <a href={source.href} target="_blank" rel="noopener noreferrer" class="text-sm leading-relaxed font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">{source.label}</a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </article>
+
+        <aside class="hidden lg:block" style="position: sticky; top: 96px;">
+          <div class="rounded-2xl p-6 mb-6" style="background-color: #0F172A; border: 1px solid #1E293B;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">About Ambit</div>
+            <p class="text-xs leading-relaxed mb-5" style="color: #94A3B8;">
+              Ambit provides accounting, bookkeeping, and tax outsourcing services for businesses across the UK, US, and UAE. Trusted by 280+ clients with over 8 years of experience.
+            </p>
+            <a href="/contact" class="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold text-white rounded-lg transition-opacity hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+              Book Free Consultation
+            </a>
+          </div>
+
+          <div class="rounded-2xl p-6 mb-6" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">Topics</div>
+            <div class="flex flex-wrap gap-2">
+              {['Form 1040', 'Filing Status', 'Standard Deduction', 'Schedule 1-A', '1040-NR', 'Tax Year 2026'].map(tag => (
+                <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background-color: #EFF6FF; color: #1a4480; border: 1px solid #BFDBFE;">{tag}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-6" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">Key Takeaways</div>
+            <div class="space-y-3">
+              {[
+                'Form 1040 settles a full year of income, tax, and refund or balance due',
+                'Filing status sets the deduction, brackets, and credits',
+                '2026 standard deduction is $16,100 single, $32,200 joint, $24,150 head of household',
+                'Schedule 1-A covers tips, overtime, car loan interest, and the senior deduction',
+                'Nonresident aliens generally file Form 1040-NR',
+                'The 2026 Form 1040 is due April 15, 2027',
+              ].map(point => (
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: #1a4480;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-xs leading-relaxed" style="color: #64748B;">{point}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20" style="background-color: #0F172A;">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <p class="text-xs font-bold tracking-[0.2em] uppercase mb-4" style="color: #64748B;">Get Expert Help</p>
+      <h2 class="text-3xl lg:text-4xl font-black text-white mb-5" style="letter-spacing: -0.02em;">
+        Ready to File Your 2026 Form 1040 With Confidence?
+      </h2>
+      <p class="text-base mb-10" style="color: #94A3B8;">
+        Ambit helps individuals and businesses organize income records, claim the right deductions, and prepare accurate returns before the deadline.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold text-white rounded-lg transition-all hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+          Book Free Consultation
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="/blog" class="inline-flex items-center gap-2 px-8 py-4 text-sm font-semibold rounded-lg border transition-all hover:bg-white/5" style="color: #94A3B8; border-color: #334155;">
+          More Articles
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
