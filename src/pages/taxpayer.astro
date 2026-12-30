@@ -1,0 +1,1195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import { PRIMARY_WEB3FORMS_KEY } from '../utils/web3forms';
+
+const web3formsKey = PRIMARY_WEB3FORMS_KEY;
+
+const helpOptions = [
+  'Individual tax return (1040)',
+  'Self-employed / freelancer return',
+  'Business tax return (1065, 1120-S, 1120)',
+  'IRS notice or letter',
+  'Amended or past-year returns',
+  'Tax extension',
+  'Not sure, I need advice',
+];
+
+const states = [
+  'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware',
+  'District of Columbia', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa',
+  'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota',
+  'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey',
+  'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon',
+  'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah',
+  'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming',
+  'I lived in more than one state',
+  'I live outside the U.S.',
+];
+
+const filingStatuses = [
+  'Single',
+  'Married filing jointly',
+  'Married filing separately',
+  'Head of household',
+  'Qualifying surviving spouse',
+  'Not sure',
+];
+
+const taxYears = ['2026 (filing in 2027)', '2025', '2024', 'Earlier years', 'More than one year'];
+
+const incomeSources = [
+  'W-2 job (employee)',
+  '1099 / freelance or contract work',
+  'Gig work (Uber, DoorDash, Etsy)',
+  'Own a business or LLC',
+  'K-1 from a partnership or S Corp',
+  'Rental property',
+  'Investments / stocks',
+  'Interest and dividends',
+  'Crypto / digital assets',
+  'Sale of a home or property',
+  '401(k) / IRA withdrawals',
+  'Pension',
+  'Social Security',
+  'Unemployment benefits',
+  'Foreign income',
+  'Royalties',
+  'Gambling or lottery winnings',
+  'Other income',
+];
+
+const securityTabs = [
+  {
+    key: 'A',
+    label: 'AES-256 Encryption',
+    title: 'AES-256 Encryption',
+    intro: '',
+    bullets: [
+      'Protection of sensitive data using AES-256 encryption where implemented.',
+      'Encryption at rest and during transmission, according to the actual systems used.',
+      'Secure file transfer procedures.',
+      'Protection of confidential client tax documents.',
+    ],
+    note: '',
+  },
+  {
+    key: 'B',
+    label: 'Written Information Security Plan (WISP)',
+    title: 'Written Information Security Plan (WISP)',
+    intro: '',
+    bullets: [
+      'Documented information security policies.',
+      'Risk assessment and monitoring.',
+      'Employee security awareness training.',
+      'Access management and data handling procedures.',
+      'Incident response and reporting procedures.',
+      'Periodic review and updates.',
+    ],
+    note: '',
+  },
+  {
+    key: 'C',
+    label: 'IRS Security Guidelines',
+    title: 'IRS Security Guidelines',
+    intro: 'Official references we highlight:',
+    bullets: [
+      'IRS Publication 4557 – Safeguarding Taxpayer Data.',
+      'IRS Publication 5708 – Creating a Written Information Security Plan.',
+      'FTC Safeguards Rule.',
+      'IRS Security Summit guidance.',
+    ],
+    note: 'These are especially relevant because tax professionals have legal obligations concerning taxpayer information and written security plans.',
+  },
+  {
+    key: 'D',
+    label: 'Additional security measures',
+    title: 'Additional security measures',
+    intro: '',
+    bullets: [
+      'Multi-Factor Authentication (MFA).',
+      'Role-Based Access Control.',
+      'Employee confidentiality agreements.',
+      'Secure password management.',
+      'Endpoint protection and firewall controls.',
+      'Access/activity monitoring and audit logs.',
+      'Secure data retention and disposal.',
+      'Employee background screening.',
+      'Security incident response procedures.',
+    ],
+    note: 'Shown where implemented.',
+  },
+];
+
+const teamProfiles = [
+  {
+    name: 'Greg Johnson, CPA',
+    subtitle: 'Certified Public Accountant (CPA) · 20+ yrs US tax & advisory',
+    badgePrimary: 'US CPA · Tax Advisor',
+    badgeSecondary: 'ProSeries · Lacerte · Drake Tax',
+    image: '/images/greg.png',
+    initials: 'GJ',
+    details: [
+      { label: 'Professional qualifications', value: 'Certified Public Accountant (CPA)' },
+      { label: 'Years of relevant experience', value: '20+ years' },
+      { label: 'US individual tax preparation experience', value: 'Extensive US federal & state oversight' },
+      { label: 'Tax software expertise', value: 'ProSeries, Lacerte, Drake Tax' },
+      { label: 'Tax return categories handled', value: '1040 Series, Business & Multi-State' },
+      { label: 'Areas of specialisation', value: 'Tax strategy, review & compliance' },
+      { label: 'PTIN status', value: 'Active CPA / Tax Advisory Oversight' },
+    ],
+  },
+  {
+    name: 'Nishant Sharma',
+    subtitle: 'Chartered Accountant · 22+ yrs cross-border accounting & tax',
+    badgePrimary: 'Managing Partner · CA',
+    badgeSecondary: 'Lacerte · ProSeries · QuickBooks',
+    image: '/images/nishant.jpg',
+    initials: 'NS',
+    details: [
+      { label: 'Professional qualifications', value: 'Chartered Accountant · Profit First (Adv.)' },
+      { label: 'Years of relevant experience', value: '22+ years' },
+      { label: 'US individual tax preparation experience', value: '20+ years supporting US firms' },
+      { label: 'Tax software expertise', value: 'ProSeries, Lacerte, QuickBooks' },
+      { label: 'Tax return categories handled', value: 'Form 1040, Business & Advisory' },
+      { label: 'Areas of specialisation', value: 'Workflow structuring & delivery QA' },
+      { label: 'PTIN status', value: 'Partner-led review & delivery oversight' },
+    ],
+  },
+  {
+    name: 'Dedicated 1040 Tax Pod',
+    subtitle: 'Qualified US Individual Tax Preparers · Assigned per firm',
+    badgePrimary: 'NDA-Bound · Dedicated Team',
+    badgeSecondary: "Your Firm's Tax Software",
+    image: '',
+    initials: '1040',
+    details: [
+      { label: 'Professional qualifications', value: 'Qualified Accounting & Tax Specialists' },
+      { label: 'Years of relevant experience', value: 'Matched to firm return complexity' },
+      { label: 'US individual tax preparation experience', value: 'Form 1040 & multi-schedule prep' },
+      { label: 'Tax software expertise', value: 'ProSeries, Drake Tax, Lacerte & more' },
+      { label: 'Tax return categories handled', value: '1040, 1040-SR, 1040-X, Schedules A–F' },
+      { label: 'Areas of specialisation', value: 'Self-employed, investments & rentals' },
+      { label: 'PTIN status', value: 'Provided where applicable per engagement' },
+    ],
+  },
+];
+
+const faqs = [
+  {
+    id: 'faq-ready',
+    q: 'How quickly will my return be ready?',
+    a: 'We prepare your return after we receive your complete documents, and a second professional reviews it before anything is filed. The time depends on the return. You get a clear quote on the free call.',
+  },
+  {
+    id: 'faq-accurate',
+    q: 'How do you make sure my return is accurate?',
+    a: 'Every return is reviewed by two professionals. Complex returns get a third check from a senior expert.',
+  },
+  {
+    id: 'faq-cost',
+    q: 'How much will it cost?',
+    a: 'The price depends on the return. Simple returns, self-employed and investor returns, and business returns are quoted separately. You get the quote before we start.',
+  },
+  {
+    id: 'faq-state',
+    q: 'Do you prepare state returns?',
+    a: 'Yes. Individual returns cover federal and state filing. If you lived in more than one state, tell us on the form.',
+  },
+  {
+    id: 'faq-safe',
+    q: 'Is my information safe?',
+    a: 'Yes. The process is 100% online, with a secure, encrypted document upload, and the team is NDA-bound.',
+  },
+  {
+    id: 'faq-notice',
+    q: 'I received an IRS notice. What should I do?',
+    a: 'Send us the notice and the response date on it. We help you understand the letter and respond on time.',
+  },
+];
+
+const serviceGroups = [
+  {
+    title: 'Individual tax',
+    items: [
+      { title: 'Individual returns (1040)', desc: 'Federal + state for employees & families' },
+      { title: 'Self-employed & freelancers', desc: '1099 income, Schedule C' },
+      { title: 'Amended & past-year returns', desc: 'Form 1040-X, unfiled years' },
+      { title: 'Tax extensions', desc: 'Form 4868' },
+    ],
+  },
+  {
+    title: 'Business tax',
+    items: [
+      { title: 'Partnerships (1065)', desc: 'Including partner K-1s' },
+      { title: 'S Corporations (1120-S)', desc: 'Including shareholder K-1s' },
+      { title: 'C Corporations (1120)', desc: 'Corporate income tax returns' },
+      { title: 'Business extensions', desc: 'Form 7004' },
+    ],
+  },
+  {
+    title: 'IRS support',
+    items: [
+      { title: 'IRS notices & letters', desc: 'Understand it and respond on time' },
+      { title: 'Missing or late filings', desc: 'Get back on track' },
+    ],
+  },
+];
+
+const processSteps = [
+  { n: '01', title: 'Book a free call', desc: 'Tell us your situation, get a clear quote.' },
+  { n: '02', title: 'Upload securely', desc: 'Encrypted portal and a simple checklist.' },
+  { n: '03', title: 'We prepare & review', desc: 'Checked by at least two professionals.' },
+  { n: '04', title: 'Approve & file', desc: 'E-sign and we file right away.' },
+];
+
+const whyGroups = [
+  {
+    title: 'Accuracy',
+    items: [
+      { title: '4-eye review on every return', desc: 'A second professional checks each return' },
+      { title: '6-eye review for complex returns', desc: 'A senior expert adds a third check' },
+    ],
+  },
+  {
+    title: 'Speed',
+    items: [
+      { title: 'Ready after documents arrive', desc: 'After we receive complete documents' },
+      { title: 'Fast filing', desc: 'No delays once you approve' },
+    ],
+  },
+  {
+    title: 'Trust',
+    items: [
+      { title: 'Guided by a U.S. CPA', desc: 'Experienced tax professionals' },
+      { title: 'Secure & confidential', desc: 'Encrypted portal, NDA-bound team' },
+    ],
+  },
+];
+
+const pricingPlans = [
+  {
+    title: 'Simple return',
+    badge: 'Individual',
+    desc: 'W-2, standard deduction, federal + 1 state',
+    points: ['Federal Form 1040 + 1 state return', '4-eye professional review', 'Secure online portal & e-filing'],
+  },
+  {
+    title: 'Self-employed & investors',
+    badge: 'Most requested',
+    desc: '1099, Schedule C, stocks, rentals',
+    points: ['Schedule C, 1099 & investment reporting', 'Multi-state & rental support', '4-eye or 6-eye senior review'],
+    featured: true,
+  },
+  {
+    title: 'Business returns',
+    badge: 'Entities',
+    desc: '1065, 1120-S, 1120 with K-1s',
+    points: ['Partnerships, S-Corps & C-Corps', 'Partner & shareholder K-1 preparation', 'Dedicated senior quality review'],
+  },
+];
+
+const deadlines = [
+  { month: 'MAR', day: '15', title: 'March 15', label: 'Partnership (1065) and S corporation (1120-S) returns' },
+  { month: 'APR', day: '15', title: 'April 15', label: 'Individual (1040) and C corporation (1120) returns' },
+  { month: 'OCT', day: '15', title: 'October 15', label: 'Extended individual tax returns' },
+];
+---
+
+<Layout
+  title="Online Tax Preparation Services in USA | Ambit Tax & Accounting"
+  description="Simplify US tax filing with experienced tax professionals. Get accurate federal and state tax returns, double review, secure document upload and upfront pricing."
+>
+  <style is:inline>
+    html { scroll-behavior: smooth; }
+    #taxpayer-page summary::-webkit-details-marker { display: none; }
+    #taxpayer-page summary { list-style: none; }
+  </style>
+
+  <div
+    id="taxpayer-page"
+    class="min-h-screen"
+    style="background-color: #F7F5F1; font-family: 'DM Sans', 'Inter', sans-serif;"
+  >
+    <!-- Top Announcement Bar -->
+    <div class="text-center text-xs sm:text-sm px-4 py-2.5 tracking-wide" style="background-color: #0F172A; color: #E2E8F0;">
+      <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+        <span class="w-1.5 h-1.5 rounded-full inline-block" style="background-color: #C4A574;"></span>
+        <span>2026 tax season is open. Book a free review of last year's return.</span>
+        <a href="#consult" class="font-semibold underline underline-offset-4 transition-opacity hover:opacity-85" style="color: #E8C98A;">Book now →</a>
+      </span>
+    </div>
+
+    <!-- ===== HERO + SECURITY FRAME ===== -->
+    <section
+      class="relative overflow-hidden"
+      style="background: radial-gradient(ellipse 70% 50% at 15% 10%, rgba(196,165,116,0.14) 0%, transparent 65%), radial-gradient(ellipse 55% 45% at 88% 20%, rgba(26,68,128,0.06) 0%, transparent 60%), #F7F5F1;"
+    >
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
+        <div class="grid lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div class="mb-5">
+              <span
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.14em]"
+                style="background-color: rgba(15,23,42,0.06); border: 1px solid rgba(196,165,116,0.45); color: #8A6A32;"
+              >
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: #C4A574;"></span>
+                U.S. Federal &amp; State Tax Preparation · 100% Online
+              </span>
+            </div>
+
+            <h1
+              class="text-[32px] sm:text-[40px] lg:text-[min(3.6vw,52px)] font-bold leading-[1.12] text-balance mb-6"
+              style="font-family: 'Poppins', sans-serif; color: #0F172A; letter-spacing: -0.03em;"
+            >
+              US Tax Preparation Services&nbsp; <span class="sm:block" style="color: #9A7638;">Reviewed Twice, Filed Fast</span>
+            </h1>
+
+            <p class="text-base sm:text-lg xl:text-[19px] leading-relaxed mb-8 max-w-2xl" style="color: #475569;">
+              Get accurate federal and state tax preparation with Ambit. Every tax return is reviewed by two professionals. Secure online filing, clear pricing and free consultation.
+            </p>
+
+            <!-- Value Bullets -->
+            <ul class="grid sm:grid-cols-2 gap-3.5 mb-8">
+              {[
+                'Every return reviewed by two professionals, three for complex returns',
+                'Ready after we receive your documents',
+                'Clear, upfront pricing. You get a quote before we start',
+                '100% online, with a secure, encrypted document upload',
+              ].map((item) => (
+                <li
+                  class="flex items-start gap-3 p-4 rounded-2xl bg-white/85 backdrop-blur-sm"
+                  style="border: 1px solid #E7E1D6; box-shadow: 0 2px 10px rgba(15,23,42,0.03);"
+                >
+                  <span
+                    class="w-6 h-6 rounded-full inline-flex items-center justify-center flex-shrink-0 mt-0.5"
+                    style="background-color: #0F172A; color: #E8C98A;"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <span class="text-sm font-semibold leading-snug" style="color: #0F172A;">{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <!-- Executive Highlight Strip -->
+            <div
+              class="rounded-2xl p-5 sm:p-6 grid sm:grid-cols-3 gap-5"
+              style="background: linear-gradient(135deg, #0F172A 0%, #162B4D 100%); box-shadow: 0 16px 40px rgba(15,23,42,0.14);"
+            >
+              <div class="sm:border-r sm:pr-4" style="border-color: rgba(255,255,255,0.12);">
+                <div class="text-xs font-bold uppercase tracking-[0.14em]" style="color: #E8C98A;">Quality Control</div>
+                <div class="text-lg font-bold text-white mt-1" style="font-family: 'Poppins', sans-serif;">4-Eye &amp; 6-Eye</div>
+                <div class="text-xs mt-1 leading-relaxed" style="color: #CBD5E1;">Checked by two professionals, three for complex returns.</div>
+              </div>
+              <div class="sm:border-r sm:pr-4" style="border-color: rgba(255,255,255,0.12);">
+                <div class="text-xs font-bold uppercase tracking-[0.14em]" style="color: #E8C98A;">Coverage</div>
+                <div class="text-lg font-bold text-white mt-1" style="font-family: 'Poppins', sans-serif;">All 50 States + DC</div>
+                <div class="text-xs mt-1 leading-relaxed" style="color: #CBD5E1;">Individual 1040, self-employed, multi-state &amp; business returns.</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-[0.14em]" style="color: #E8C98A;">Pricing</div>
+                <div class="text-lg font-bold text-white mt-1" style="font-family: 'Poppins', sans-serif;">Quote First</div>
+                <div class="text-xs mt-1 leading-relaxed" style="color: #CBD5E1;">Know your exact fee before any preparation work begins.</div>
+              </div>
+            </div>
+
+            <!-- Secondary Quick Links -->
+            <div class="mt-6 flex flex-wrap items-center gap-4 text-sm">
+              <a
+                href="#quote"
+                class="inline-flex items-center gap-2 font-bold transition-colors hover:text-[#1a4480]"
+                style="color: #0F172A;"
+              >
+                <span>Need a detailed quote? Answer 6 quick questions</span>
+                <span style="color: #A6854E;">→</span>
+              </a>
+              <span class="hidden sm:inline text-slate-300">|</span>
+              <a href="tel:+17068949160" class="font-semibold transition-colors hover:text-[#1a4480]" style="color: #475569;">
+                Or call <span class="font-bold" style="color: #0F172A;">+1 (706) 894-9160</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Consultation Form Card -->
+          <div id="consult" class="lg:col-span-5 scroll-mt-6">
+            <div
+              class="bg-white rounded-3xl overflow-hidden"
+              style="border: 1px solid #E7E1D6; box-shadow: 0 24px 60px rgba(15,23,42,0.09);"
+            >
+              <div class="h-1.5 w-full" style="background: linear-gradient(90deg, #0F172A 0%, #1a4480 55%, #C4A574 100%);"></div>
+              <div class="p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <div>
+                    <h2 class="text-xl font-bold leading-tight" style="font-family: 'Poppins', sans-serif; color: #0F172A;">Book a free consultation</h2>
+                    <p class="text-sm mt-1" style="color: #64748B;">Tell us what you need. We will follow up with a clear quote.</p>
+                  </div>
+                  <span
+                    class="text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 self-start"
+                    style="background-color: #FDF9F3; border: 1px solid #E7E1D6; color: #8A6A32;"
+                  >
+                    Free 15-min call
+                  </span>
+                </div>
+
+                <form
+                  class="space-y-4"
+                  x-data="{ submitted: false, loading: false, error: false }"
+                  @submit.prevent="
+                    loading = true; error = false;
+                    window.submitWeb3Forms($el)
+                      .then(() => { submitted = true; })
+                      .catch(() => { error = true; })
+                      .finally(() => { loading = false; });
+                  "
+                >
+                  <input type="hidden" name="access_key" value={web3formsKey} />
+                  <input type="hidden" name="subject" value="Taxpayer landing page consultation" />
+                  <div x-show="!submitted" class="space-y-4">
+                    <div>
+                      <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">Full name</label>
+                      <input
+                        name="name"
+                        required
+                        placeholder="Jane Smith"
+                        class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                        style="border-color: #CBD5E1; background: #F8FAFC; color: #0F172A;"
+                      />
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">Email</label>
+                        <input
+                          type="email"
+                          name="email"
+                          required
+                          placeholder="you@email.com"
+                          class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                          style="border-color: #CBD5E1; background: #F8FAFC; color: #0F172A;"
+                        />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">Phone</label>
+                        <input
+                          type="tel"
+                          name="phone"
+                          required
+                          placeholder="(555) 123-4567"
+                          class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                          style="border-color: #CBD5E1; background: #F8FAFC; color: #0F172A;"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">What do you need help with?</label>
+                      <select
+                        name="help"
+                        required
+                        class="w-full px-4 py-3 rounded-xl text-sm border outline-none bg-white transition-all focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                        style="border-color: #CBD5E1; color: #0F172A;"
+                      >
+                        {helpOptions.map((option) => <option value={option}>{option}</option>)}
+                      </select>
+                    </div>
+                    <div x-data={`{ query: '', open: false, value: '', options: ${JSON.stringify(states)} }`} @click.outside="open = false" class="relative">
+                      <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">State you live in</label>
+                      <input type="hidden" name="state" :value="value" required />
+                      <input
+                        type="text"
+                        placeholder="Select your state"
+                        autocomplete="off"
+                        class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                        style="border-color: #CBD5E1; background: #F8FAFC; color: #0F172A;"
+                        :value="open ? query : value"
+                        @focus="open = true; query = ''"
+                        @input="query = $event.target.value; open = true; value = ''"
+                        @keydown.escape="open = false"
+                      />
+                      <div x-show="open" x-cloak class="absolute z-[70] mt-1.5 w-full max-h-52 overflow-y-auto rounded-xl bg-white shadow-xl py-1" style="border: 1px solid #CBD5E1;">
+                        <template x-for="option in options.filter(item => item.toLowerCase().includes(query.toLowerCase()))" :key="option">
+                          <button type="button" class="block w-full text-left px-4 py-2 text-sm font-medium transition-colors hover:bg-[#F7F5F1]" style="color: #0F172A;" @click="value = option; query = option; open = false" x-text="option"></button>
+                        </template>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">Anything we should know? <span class="font-normal normal-case" style="color: #94A3B8;">(optional)</span></label>
+                      <textarea
+                        name="message"
+                        rows="3"
+                        placeholder="Share any context about your return, states, or notices..."
+                        class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15"
+                        style="border-color: #CBD5E1; background: #F8FAFC; color: #0F172A;"
+                      ></textarea>
+                    </div>
+                    <button
+                      type="submit"
+                      class="w-full py-3.5 rounded-xl text-sm font-bold text-white transition-all hover:opacity-95 hover:-translate-y-0.5 cursor-pointer disabled:opacity-60"
+                      style="background-color: #0F172A; box-shadow: 0 8px 20px rgba(15,23,42,0.18);"
+                      :disabled="loading"
+                    >
+                      <span x-show="!loading">Book My Free Consultation</span>
+                      <span x-show="loading" x-cloak>Sending...</span>
+                    </button>
+                    <p class="text-[11px] text-center flex items-center justify-center gap-1.5" style="color: #64748B;">
+                      <svg class="w-3.5 h-3.5" style="color: #A6854E;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                      Confidential &amp; NDA-bound · Quote before we start
+                    </p>
+                    <p x-show="error" x-cloak class="text-xs text-center font-medium" style="color: #B91C1C;">Something went wrong. Please call +1 (706) 894-9160.</p>
+                  </div>
+                  <div x-show="submitted" x-cloak class="rounded-2xl p-5 text-sm font-semibold flex items-center gap-3" style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #166534;">
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Thank you. We will be in touch shortly.</span>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Pillars (Inside Hero Frame) -->
+        <div
+          id="security"
+          class="mt-14 lg:mt-16 rounded-3xl bg-white p-6 sm:p-8 lg:p-10 scroll-mt-6"
+          style="border: 1px solid #E7E1D6; box-shadow: 0 18px 48px rgba(15,23,42,0.06);"
+          x-data="{ activeTab: 0 }"
+        >
+          <div class="max-w-3xl mb-8">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] mb-2.5" style="color: #2738C0;">Data security &amp; client confidentiality</p>
+            <p class="text-base sm:text-lg leading-relaxed" style="color: #475569;">
+              We prioritise the confidentiality and protection of sensitive tax and financial information through defined security practices, controlled access and secure data handling.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
+            <div class="lg:col-span-5 flex flex-col gap-3">
+              {securityTabs.map((tab, idx) => (
+                <button
+                  type="button"
+                  @click={`activeTab = ${idx}`}
+                  class="text-left flex items-center gap-4 px-5 py-4 rounded-2xl transition-all cursor-pointer hover:-translate-y-0.5"
+                  :style={`activeTab === ${idx}
+                    ? 'border: 2px solid #2738C0; background-color: #E8ECFB; color: #0F172A; box-shadow: 0 6px 18px rgba(39,56,192,0.10);'
+                    : 'border: 1px solid #E7E1D6; background-color: #FFFFFF; color: #0F172A;'`}
+                >
+                  <span
+                    class="w-10 h-10 rounded-xl inline-flex items-center justify-center font-bold text-sm flex-shrink-0 transition-colors"
+                    :style={`activeTab === ${idx}
+                      ? "font-family: 'Poppins', sans-serif; background-color: #2738C0; color: #FFFFFF;"
+                      : "font-family: 'Poppins', sans-serif; background-color: #F5F1EB; color: #0F172A;"`}
+                  >
+                    {tab.key}
+                  </span>
+                  <span class="text-base font-semibold leading-snug">{tab.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <div class="lg:col-span-7 rounded-2xl p-6 sm:p-8 lg:p-9 flex flex-col justify-center" style="background-color: #FDF9F3; border: 1px solid #EBE7E1;">
+              {securityTabs.map((tab, idx) => (
+                <div
+                  x-show={`activeTab === ${idx}`}
+                  x-cloak={idx !== 0 ? true : undefined}
+                  x-transition:enter="transition ease-out duration-200"
+                  x-transition:enter-start="opacity-0 translate-y-1"
+                  x-transition:enter-end="opacity-100 translate-y-0"
+                  class="flex flex-col gap-4"
+                >
+                  <div class="flex items-center justify-between gap-3">
+                    <h2 class="text-xl sm:text-2xl font-semibold" style="font-family: 'Poppins', sans-serif; color: #0F172A;">{tab.title}</h2>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap" style="background-color: #E8ECFB; color: #2738C0;">Pillar {tab.key}</span>
+                  </div>
+                  {tab.intro && <p class="text-sm sm:text-base leading-relaxed" style="color: #475569;">{tab.intro}</p>}
+                  <ul class="flex flex-col gap-3">
+                    {tab.bullets.map((bullet) => (
+                      <li class="flex items-start gap-3 text-sm sm:text-base leading-relaxed" style="color: #0F172A;">
+                        <span class="w-6 h-6 rounded-full inline-flex items-center justify-center flex-shrink-0 mt-0.5" style="background-color: #E8ECFB;">
+                          <svg class="w-3.5 h-3.5" style="color: #2738C0;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12l4 4 10-10" />
+                          </svg>
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {tab.note && (
+                    <p class="text-sm leading-relaxed pt-4 mt-1 border-t" style="color: #475569; border-color: #E2DDD5;">{tab.note}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TEAM ===== -->
+    <section id="team" class="py-18 lg:py-24" style="background-color: #FDF9F3; border-top: 1px solid #EBE7E1;" x-data="{ openProfile: -1 }">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="max-w-3xl mb-12">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] mb-3" style="color: #2738C0;">
+            Meet the tax professionals behind your returns
+          </p>
+          <h2
+            class="text-3xl sm:text-4xl lg:text-[42px] font-semibold mb-4 leading-[1.15]"
+            style="font-family: 'Poppins', sans-serif; color: #0F172A; letter-spacing: -0.02em;"
+          >
+            Experienced Professionals. Accountable Tax Preparation.
+          </h2>
+          <p class="text-base sm:text-lg leading-relaxed" style="color: #475569;">
+            Your returns are handled by qualified accounting and tax professionals with relevant knowledge of US individual tax preparation.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+          {teamProfiles.map((person, idx) => (
+            <div
+              class="bg-white rounded-3xl p-6 sm:p-7 flex flex-col gap-5 transition-all hover:-translate-y-1"
+              style="border: 1px solid #EBE7E1; box-shadow: 0 10px 30px rgba(15,23,42,0.05);"
+            >
+              <div class="flex items-center gap-4">
+                {person.image ? (
+                  <img src={person.image} alt={person.name} class="w-[74px] h-[74px] rounded-full object-cover object-top flex-shrink-0" style="border: 2px solid #EBE7E1;" loading="lazy" />
+                ) : (
+                  <div class="w-[74px] h-[74px] rounded-full flex items-center justify-center flex-shrink-0 font-bold text-base" style="background-color: #E8ECFB; color: #2738C0; font-family: 'Poppins', sans-serif;">
+                    {person.initials}
+                  </div>
+                )}
+                <div class="min-w-0">
+                  <h3 class="text-lg sm:text-xl font-semibold leading-snug" style="font-family: 'Poppins', sans-serif; color: #0F172A;">{person.name}</h3>
+                  <p class="text-sm leading-snug mt-1" style="color: #64748B;">{person.subtitle}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-full" style="background-color: #E8ECFB; color: #1a4480;">{person.badgePrimary}</span>
+                <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background-color: #F5F1EB; color: #0F172A;">{person.badgeSecondary}</span>
+              </div>
+
+              <div x-show={`openProfile === ${idx}`} x-cloak x-transition class="flex flex-col gap-2.5 pt-4 border-t" style="border-color: #EBE7E1;">
+                {person.details.map((row) => (
+                  <div class="flex justify-between gap-4 text-xs sm:text-sm leading-snug">
+                    <span style="color: #64748B;">{row.label}</span>
+                    <span class="font-semibold text-right" style="color: #0F172A;">{row.value}</span>
+                  </div>
+                ))}
+                <a href="#consult" class="mt-2 text-center rounded-xl py-2.5 px-4 text-sm font-semibold transition-colors hover:bg-[#E8ECFB]/60" style="border: 1px solid #1a4480; color: #1a4480;">
+                  Request full profile &amp; credentials
+                </a>
+              </div>
+
+              <button
+                type="button"
+                @click={`openProfile = openProfile === ${idx} ? -1 : ${idx}`}
+                class="w-full py-3 px-4 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 cursor-pointer"
+                style="background-color: #0F172A;"
+                x-text={`openProfile === ${idx} ? 'Close profile' : 'View full profile'`}
+              >
+                View full profile
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services" class="py-18 lg:py-24 bg-white">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] mb-2.5" style="color: #A6854E;">Services</p>
+            <h2 class="text-3xl sm:text-4xl font-bold leading-tight" style="font-family: 'Poppins', sans-serif; color: #0F172A; letter-spacing: -0.02em;">
+              Tax help for individuals and businesses
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base max-w-md" style="color: #64748B;">
+            From straightforward Form 1040 filings to multi-schedule self-employed, business, and IRS notice responses.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          {serviceGroups.map((col, colIdx) => (
+            <div
+              class="rounded-3xl p-7 flex flex-col transition-all hover:-translate-y-0.5"
+              style="background: #FAF8F4; border: 1px solid #E7E1D6; box-shadow: 0 6px 24px rgba(15,23,42,0.03);"
+            >
+              <div class="flex items-center justify-between gap-3 pb-5 mb-5 border-b" style="border-color: #E7E1D6;">
+                <div class="text-xs font-bold uppercase tracking-[0.18em]" style="color: #A6854E;">{col.title}</div>
+                <span class="w-9 h-9 rounded-xl inline-flex items-center justify-center" style="background-color: #0F172A; color: #E8C98A;">
+                  {colIdx === 0 && (
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                  )}
+                  {colIdx === 1 && (
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  )}
+                  {colIdx === 2 && (
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  )}
+                </span>
+              </div>
+
+              <div class="space-y-4 flex-1">
+                {col.items.map((item) => (
+                  <div class="rounded-2xl bg-white p-4" style="border: 1px solid #EFEAE1;">
+                    <div class="text-sm font-bold" style="color: #0F172A;">{item.title}</div>
+                    <div class="text-xs sm:text-sm mt-1 leading-relaxed" style="color: #64748B;">{item.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div
+          class="mt-8 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5"
+          style="background: linear-gradient(135deg, #0F172A 0%, #162B4D 100%);"
+        >
+          <div>
+            <div class="text-lg sm:text-xl font-bold text-white" style="font-family: 'Poppins', sans-serif;">Not sure which return applies to your situation?</div>
+            <p class="text-sm mt-1" style="color: #CBD5E1;">Book a free 15-minute consultation and get a clear scope before we start.</p>
+          </div>
+          <a
+            href="#consult"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold whitespace-nowrap transition-transform hover:-translate-y-0.5"
+            style="background-color: #C4A574; color: #0F172A;"
+          >
+            Book a Free Consultation →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section id="how-it-works" class="py-18 lg:py-24" style="background-color: #F7F5F1; border-top: 1px solid #EBE7E1;">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] mb-2.5" style="color: #A6854E;">How it works</p>
+          <h2 class="text-3xl sm:text-4xl font-bold leading-tight" style="font-family: 'Poppins', sans-serif; color: #0F172A; letter-spacing: -0.02em;">
+            Four steps. No office visit needed.
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {processSteps.map((step) => (
+            <div
+              class="bg-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all hover:-translate-y-1"
+              style="border: 1px solid #E7E1D6; box-shadow: 0 8px 24px rgba(15,23,42,0.04);"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <span
+                    class="w-11 h-11 rounded-2xl inline-flex items-center justify-center text-sm font-bold"
+                    style="font-family: 'Poppins', sans-serif; background-color: #0F172A; color: #E8C98A;"
+                  >
+                    {step.n}
+                  </span>
+                  <span class="h-px flex-1 ml-4" style="background-color: #E7E1D6;"></span>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="font-family: 'Poppins', sans-serif; color: #0F172A;">{step.title}</h3>
+                <p class="text-sm leading-relaxed" style="color: #64748B;">{step.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY AMBIT ===== -->
+    <section
+      id="why-ambit"
+      class="py-18 lg:py-24 relative overflow-hidden"
+      style="background: linear-gradient(160deg, #0B1220 0%, #0F172A 60%, #152642 100%);"
+    >
+      <div
+        class="absolute inset-0 opacity-15 pointer-events-none"
+        style="background-image: linear-gradient(#334155 1px, transparent 1px), linear-gradient(90deg, #334155 1px, transparent 1px); background-size: 64px 64px;"
+      ></div>
+      <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] mb-2.5" style="color: #E8C98A;">Why Ambit</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight" style="font-family: 'Poppins', sans-serif; letter-spacing: -0.02em;">
+            Accuracy, speed, and a confidential process
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          {whyGroups.map((col, idx) => (
+            <div
+              class="rounded-3xl p-7 backdrop-blur-sm"
+              style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);"
+            >
+              <div class="flex items-center justify-between pb-4 mb-5 border-b" style="border-color: rgba(255,255,255,0.1);">
+                <div class="text-xs font-bold uppercase tracking-[0.18em]" style="color: #E8C98A;">{col.title}</div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background-color: rgba(196,165,116,0.14); color: #E8C98A;">0{idx + 1}</span>
+              </div>
+              <div class="space-y-5">
+                {col.items.map((item) => (
+                  <div>
+                    <div class="text-base font-bold text-white">{item.title}</div>
+                    <div class="text-sm mt-1 leading-relaxed" style="color: #CBD5E1;">{item.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section id="pricing" class="py-18 lg:py-24" style="background-color: #F7F5F1;">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] mb-2.5" style="color: #A6854E;">Pricing</p>
+          <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-3" style="font-family: 'Poppins', sans-serif; color: #0F172A; letter-spacing: -0.02em;">
+            Clear pricing, quoted before we start
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed" style="color: #64748B;">
+            Answer a few questions and we will send an exact quote before any work starts.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 items-stretch">
+          {pricingPlans.map((price) => (
+            <div
+              class="rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all hover:-translate-y-1"
+              style={price.featured
+                ? 'background-color: #0F172A; border: 2px solid #C4A574; box-shadow: 0 22px 50px rgba(15,23,42,0.16);'
+                : 'background-color: #FFFFFF; border: 1px solid #E7E1D6; box-shadow: 0 8px 24px rgba(15,23,42,0.04);'}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div class="text-base font-bold" style={price.featured ? 'color: #FFFFFF;' : 'color: #0F172A;'}>{price.title}</div>
+                  <span
+                    class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full whitespace-nowrap flex-shrink-0"
+                    style={price.featured
+                      ? 'background-color: rgba(196,165,116,0.2); color: #E8C98A;'
+                      : 'background-color: #F7F5F1; color: #8A6A32;'}
+                  >
+                    {price.badge}
+                  </span>
+                </div>
+
+                <div class="text-2xl sm:text-3xl font-bold mt-2" style={`font-family: 'Poppins', sans-serif; color: ${price.featured ? '#E8C98A' : '#0F172A'};`}>
+                  Get a quote
+                </div>
+                <p class="text-sm mt-2 pb-5 border-b" style={price.featured ? 'color: #CBD5E1; border-color: rgba(255,255,255,0.12);' : 'color: #64748B; border-color: #EFEAE1;'}>
+                  {price.desc}
+                </p>
+
+                <ul class="space-y-3 mt-5 mb-7">
+                  {price.points.map((pt) => (
+                    <li class="flex items-start gap-2.5 text-sm" style={price.featured ? 'color: #E2E8F0;' : 'color: #334155;'}>
+                      <span class="mt-0.5 font-bold" style="color: #C4A574;">✓</span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <a
+                href="#quote"
+                class="w-full inline-flex items-center justify-center py-3 px-4 rounded-xl text-sm font-bold transition-all hover:opacity-95"
+                style={price.featured
+                  ? 'background-color: #C4A574; color: #0F172A;'
+                  : 'background-color: #0F172A; color: #FFFFFF;'}
+              >
+                Request your exact quote →
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DETAILED QUOTE ===== -->
+    <section id="quote" class="py-18 lg:py-24 bg-white">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+          <!-- Left Sticky Context -->
+          <div class="lg:col-span-4 lg:sticky lg:top-8">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] mb-2.5" style="color: #A6854E;">Detailed quote</p>
+            <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-4" style="font-family: 'Poppins', sans-serif; color: #0F172A; letter-spacing: -0.02em;">
+              Get my quote
+            </h2>
+            <p class="text-sm sm:text-base leading-relaxed mb-7" style="color: #475569;">
+              Tell us about your filing status, tax year, and income sources. We will send an exact upfront quote before any preparation begins.
+            </p>
+
+            <div class="rounded-2xl p-6 space-y-4" style="background-color: #FAF8F4; border: 1px solid #E7E1D6;">
+              {[
+                { title: 'Exact quote before we start', desc: 'No surprise billing once your return is underway.' },
+                { title: 'Reviewed by two professionals', desc: 'Complex returns receive a third senior check.' },
+                { title: '100% online & confidential', desc: 'Encrypted document upload and NDA-bound team.' },
+              ].map((item) => (
+                <div class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full inline-flex items-center justify-center flex-shrink-0 mt-0.5" style="background-color: #0F172A; color: #E8C98A;">
+                    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="text-sm font-bold" style="color: #0F172A;">{item.title}</div>
+                    <div class="text-xs mt-0.5" style="color: #64748B;">{item.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Right Form Card -->
+          <div class="lg:col-span-8">
+            <form
+              class="space-y-6 rounded-3xl p-6 sm:p-8 lg:p-10 bg-white"
+              style="border: 1px solid #E7E1D6; box-shadow: 0 18px 48px rgba(15,23,42,0.06);"
+              x-data="{ submitted: false, loading: false, error: false }"
+              @submit.prevent="
+                loading = true; error = false;
+                window.submitWeb3Forms($el)
+                  .then(() => { submitted = true; })
+                  .catch(() => { error = true; })
+                  .finally(() => { loading = false; });
+              "
+            >
+              <input type="hidden" name="access_key" value={web3formsKey} />
+              <input type="hidden" name="subject" value="Taxpayer landing page quote request" />
+              <div x-show="!submitted" class="space-y-6">
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">Full name</label>
+                    <input name="name" required placeholder="Jane Smith" class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15" style="border-color: #CBD5E1; background: #F8FAFC; color: #0F172A;" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">Email</label>
+                    <input type="email" name="email" required placeholder="you@email.com" class="w-full px-4 py-3 rounded-xl text-sm border outline-none transition-all focus:bg-white focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15" style="border-color: #CBD5E1; background: #F8FAFC; color: #0F172A;" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">Filing status</label>
+                    <select name="filing_status" required class="w-full px-4 py-3 rounded-xl text-sm border bg-white outline-none transition-all focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15" style="border-color: #CBD5E1; color: #0F172A;">
+                      <option value="">Select filing status</option>
+                      {filingStatuses.map((option) => <option value={option}>{option}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">Which tax year?</label>
+                    <select name="tax_year" required class="w-full px-4 py-3 rounded-xl text-sm border bg-white outline-none transition-all focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15" style="border-color: #CBD5E1; color: #0F172A;">
+                      <option value="">Select tax year</option>
+                      {taxYears.map((option) => <option value={option}>{option}</option>)}
+                    </select>
+                  </div>
+                </div>
+
+                <fieldset class="pt-2">
+                  <legend class="text-xs font-bold uppercase tracking-wider mb-3" style="color: #475569;">Income sources (select all that apply)</legend>
+                  <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+                    {incomeSources.map((source) => (
+                      <label
+                        class="flex items-start gap-2.5 p-3 rounded-xl border text-sm cursor-pointer transition-colors hover:bg-[#FAF8F4]"
+                        style="border-color: #E2E8F0; color: #1E293B;"
+                      >
+                        <input type="checkbox" name="income" value={source} class="mt-0.5 rounded accent-[#0F172A]" />
+                        <span class="leading-snug">{source}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <div class="grid sm:grid-cols-3 gap-5 pt-2">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">Best way to reach you</label>
+                    <select name="contact_method" required class="w-full px-4 py-3 rounded-xl text-sm border bg-white outline-none transition-all focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15" style="border-color: #CBD5E1; color: #0F172A;">
+                      <option value="">Select one</option>
+                      {['Phone call', 'Text message', 'Email', 'Video call'].map((option) => <option value={option}>{option}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">Best time to call</label>
+                    <select name="call_time" required class="w-full px-4 py-3 rounded-xl text-sm border bg-white outline-none transition-all focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15" style="border-color: #CBD5E1; color: #0F172A;">
+                      <option value="">Select one</option>
+                      {['Morning (9 am – 12 pm ET)', 'Afternoon (12 – 4 pm ET)', 'Evening (4 – 7 pm ET)', 'Anytime'].map((option) => <option value={option}>{option}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" style="color: #475569;">How did you hear about us?</label>
+                    <select name="referral" required class="w-full px-4 py-3 rounded-xl text-sm border bg-white outline-none transition-all focus:border-[#1a4480] focus:ring-2 focus:ring-[#1a4480]/15" style="border-color: #CBD5E1; color: #0F172A;">
+                      <option value="">Select one</option>
+                      {['Google search', 'Facebook / Instagram', 'LinkedIn', 'Friend or family', "I'm an existing client", 'Other'].map((option) => <option value={option}>{option}</option>)}
+                    </select>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full py-4 rounded-xl text-sm font-bold text-white transition-all hover:opacity-95 hover:-translate-y-0.5 cursor-pointer disabled:opacity-60"
+                  style="background-color: #0F172A; box-shadow: 0 10px 24px rgba(15,23,42,0.16);"
+                  :disabled="loading"
+                >
+                  <span x-show="!loading">Get My Quote</span>
+                  <span x-show="loading" x-cloak>Sending...</span>
+                </button>
+                <p x-show="error" x-cloak class="text-xs text-center font-medium" style="color: #B91C1C;">Something went wrong. Please call +1 (706) 894-9160.</p>
+              </div>
+              <div x-show="submitted" x-cloak class="rounded-2xl p-5 text-sm font-semibold flex items-center gap-3" style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #166534;">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Thank you. We will send your quote shortly.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DEADLINES & CHECKLIST ===== -->
+    <section id="deadlines" class="py-18 lg:py-24" style="background-color: #F7F5F1; border-top: 1px solid #EBE7E1;">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-8 xl:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] mb-2.5" style="color: #A6854E;">Key deadlines</p>
+          <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-7" style="font-family: 'Poppins', sans-serif; color: #0F172A; letter-spacing: -0.02em;">
+            Dates to keep in view
+          </h2>
+          <div class="space-y-3.5">
+            {deadlines.map((item) => (
+              <div
+                class="bg-white rounded-2xl p-4 sm:p-5 flex items-center gap-5 transition-all hover:-translate-y-0.5"
+                style="border: 1px solid #E7E1D6; box-shadow: 0 6px 20px rgba(15,23,42,0.03);"
+              >
+                <div
+                  class="w-16 h-16 rounded-2xl flex flex-col items-center justify-center flex-shrink-0"
+                  style="background-color: #0F172A;"
+                >
+                  <span class="text-[10px] font-bold tracking-[0.18em]" style="color: #E8C98A;">{item.month}</span>
+                  <span class="text-xl font-bold text-white leading-none mt-0.5" style="font-family: 'Poppins', sans-serif;">{item.day}</span>
+                </div>
+                <div>
+                  <div class="text-base font-bold" style="color: #0F172A;">{item.title}</div>
+                  <div class="text-sm mt-0.5" style="color: #64748B;">{item.label}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div
+            class="rounded-3xl p-7 sm:p-9"
+            style="background: linear-gradient(155deg, #0F172A 0%, #162B4D 100%); box-shadow: 0 22px 54px rgba(15,23,42,0.18);"
+          >
+            <span class="inline-block text-[11px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-full mb-4" style="background-color: rgba(196,165,116,0.16); color: #E8C98A;">
+              Free resource
+            </span>
+            <h3 class="text-2xl font-bold text-white mb-2" style="font-family: 'Poppins', sans-serif;">Tax document checklist</h3>
+            <p class="text-sm leading-relaxed mb-6" style="color: #CBD5E1;">
+              Know exactly what to gather before your call. Enter your email and we will send the checklist.
+            </p>
+            <form
+              class="space-y-3.5"
+              x-data="{ submitted: false, loading: false, error: false }"
+              @submit.prevent="
+                loading = true; error = false;
+                window.submitWeb3Forms($el)
+                  .then(() => { submitted = true; })
+                  .catch(() => { error = true; })
+                  .finally(() => { loading = false; });
+              "
+            >
+              <input type="hidden" name="access_key" value={web3formsKey} />
+              <input type="hidden" name="subject" value="Taxpayer landing page checklist request" />
+              <div x-show="!submitted" class="space-y-3.5">
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="you@email.com"
+                  class="w-full px-4 py-3.5 rounded-xl text-sm bg-white outline-none transition-all focus:ring-2 focus:ring-[#C4A574]"
+                  style="color: #0F172A;"
+                />
+                <button
+                  type="submit"
+                  class="w-full py-3.5 rounded-xl text-sm font-bold transition-all hover:opacity-95 cursor-pointer disabled:opacity-60"
+                  style="background-color: #C4A574; color: #0F172A;"
+                  :disabled="loading"
+                >
+                  <span x-show="!loading">Send Me the Checklist</span>
+                  <span x-show="loading" x-cloak>Sending...</span>
+                </button>
+                <p x-show="error" x-cloak class="text-xs font-medium" style="color: #FCA5A5;">Something went wrong. Please call +1 (706) 894-9160.</p>
+              </div>
+              <div x-show="submitted" x-cloak class="rounded-2xl p-4 text-sm font-semibold" style="background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.35); color: #D1FAE5;">
+                Thank you. We will email the checklist.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="py-18 lg:py-24 bg-white">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+          <div class="lg:col-span-4">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] mb-2.5" style="color: #A6854E;">FAQ</p>
+            <h2 class="text-3xl sm:text-4xl font-bold leading-tight mb-4" style="font-family: 'Poppins', sans-serif; color: #0F172A; letter-spacing: -0.02em;">
+              Common questions
+            </h2>
+            <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: #64748B;">
+              Straight answers on turnaround, double review, state returns, security, and IRS notices.
+            </p>
+            <div class="rounded-2xl p-5" style="background-color: #FAF8F4; border: 1px solid #E7E1D6;">
+              <div class="text-sm font-bold" style="color: #0F172A;">Have a specific question?</div>
+              <p class="text-xs mt-1 mb-4" style="color: #64748B;">Speak directly with our U.S. tax team.</p>
+              <a href="#consult" class="inline-flex items-center gap-1.5 text-sm font-bold" style="color: #1a4480;">
+                Book a free consultation →
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-3.5">
+            {faqs.map((faq) => (
+              <details
+                id={faq.id}
+                class="group rounded-2xl border bg-white transition-all open:shadow-md scroll-mt-6"
+                style="border-color: #E7E1D6;"
+              >
+                <summary class="flex items-center justify-between gap-4 cursor-pointer px-6 py-5 font-bold text-base" style="color: #0F172A;">
+                  <span>{faq.q}</span>
+                  <span
+                    class="w-8 h-8 rounded-full inline-flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    style="background-color: #F7F5F1; color: #0F172A;"
+                  >
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="px-6 pb-5 pt-0">
+                  <p class="text-sm sm:text-[15px] leading-relaxed pt-3 border-t" style="color: #475569; border-color: #F1ECE3;">{faq.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,638 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+
+const faqs = [
+  {
+    q: 'Is it legal to outsource tax preparation offshore?',
+    a: 'Yes. US firms can use preparers outside the US if they get each client’s signed Section 7216 consent before sharing any tax return information and follow the rules for Social Security numbers.',
+  },
+  {
+    q: 'What is a Section 7216 consent?',
+    a: 'It is a client’s signed permission for a tax return preparer to disclose or use tax return information for a stated purpose. For Form 1040-series clients, IRS rules require specific consent language.',
+  },
+  {
+    q: 'Can a US firm send Social Security numbers offshore?',
+    a: 'For Form 1040-series clients, only with consent and an adequate data protection safeguard at both firms. Otherwise, mask or redact the SSN before sending.',
+  },
+  {
+    q: 'Do I need a new consent every year?',
+    a: 'A consent lasts as long as it states, and generally one year if it does not say. Most firms collect a fresh consent each filing season.',
+  },
+  {
+    q: 'Do outsourced preparers need a PTIN?',
+    a: 'Yes, if they are paid to prepare or assist in preparing federal tax returns. PTINs are renewed every year.',
+  },
+  {
+    q: 'Who signs an outsourced tax return?',
+    a: 'Your firm does. The preparer who reviews and signs the return stays with you, as does the EFIN used to e-file it.',
+  },
+  {
+    q: 'Which tax returns can be outsourced?',
+    a: 'Most of them: Forms 1040, 1040-NR, 1120, 1120-S, 1065, 1041, and 990, plus state returns, extensions, and the bookkeeping clean-up that business returns need.',
+  },
+  {
+    q: 'How quickly can a firm start outsourcing?',
+    a: 'Once consents are signed and access is set up, a pilot can usually begin within a couple of weeks. Start as early as possible so the pilot is finished before your busy season peaks.',
+  },
+  {
+    q: 'How much does it cost to outsource tax preparation?',
+    a: 'It depends on the pricing model, return types, and volume. Ask for a written quote after sharing a sample of your return mix.',
+  },
+];
+
+const split = [
+  ['Entering client data from source documents (W-2s, 1099s, K-1s, brokerage statements)', 'The client relationship and all client communication'],
+  ['Preparing returns and supporting workpapers in your tax software', 'Final review of every return'],
+  ['Bookkeeping clean-up and trial balances needed before a business return', 'Signing the return as the paid preparer'],
+  ['Preparing state returns and estimated tax worksheets', 'E-filing under your firm’s EFIN'],
+  ['Flagging missing documents and open questions', 'Tax advice, planning, and judgment calls'],
+];
+
+const pricing = [
+  ['Per return', 'A set fee for each return, varying by form type and complexity', 'Firms with predictable return types and seasonal volume'],
+  ['Hourly', 'You pay for the hours actually worked', 'Irregular or unpredictable workloads'],
+  ['Dedicated staff (FTE)', 'A full-time preparer works only for your firm for a monthly fee', 'Firms with steady year-round work who want a consistent team member'],
+  ['Monthly retainer', 'A fixed monthly fee for an agreed scope of work', 'Firms that want predictable costs across the year'],
+];
+
+const myths = [
+  ['“It’s only for big firms.”', 'Small firms often gain the most, because one busy season can overwhelm a small team.'],
+  ['“Client data won’t be safe.”', 'Data is far better protected when you use consent forms, secure systems, and a partner with strong controls. The risk comes from skipping those steps.'],
+  ['“Quality will drop.”', 'Your firm still reviews and signs every return. A pilot and clear checklists keep standards consistent.'],
+  ['“I’ll lose control of my clients.”', 'Clients stay yours. The outsourcing team never contacts them unless you set it up that way.'],
+  ['“It’s only data entry.”', 'Experienced teams prepare complete returns, workpapers, state filings, and bookkeeping clean-up.'],
+];
+---
+
+<Layout
+  title="Tax Preparation Outsourcing for CPA Firms: The Complete 2027 Guide | Ambit Blog"
+  description="Tax preparation outsourcing lets a CPA firm keep the client relationship, review, and signature while a trained team prepares returns. Learn the Section 7216 rules, WISP requirements, costs, and how to start."
+>
+  <Navbar />
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Tax Preparation Outsourcing for CPA Firms: The Complete 2027 Guide",
+    "description": "Tax preparation outsourcing means a CPA or accounting firm hires a trained external team to prepare tax returns, while the firm keeps the client relationship, the final review, and the signature.",
+    "datePublished": "2026-12-29",
+    "author": {
+      "@type": "Organization",
+      "name": "Ambit"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ambit",
+      "url": "https://ambitsol.co"
+    },
+    "mainEntityOfPage": "https://ambitsol.co/blog/tax-preparation-outsourcing-for-cpa-firms"
+  })}></script>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  })}></script>
+
+  <!-- ===== HERO ===== -->
+  <section class="relative overflow-hidden" style="background-color: #0F172A; min-height: 520px;">
+    <div class="absolute inset-0">
+      <img
+        src="/images/tax-prep-outsourcing-capacity.png"
+        alt="An outsourced team covers the peaks an in-house tax team cannot"
+        class="w-full h-full object-cover"
+        style="opacity: 0.18;"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(135deg, #0F172A 0%, #0F172A 55%, #1a4480 100%); opacity: 0.92;"></div>
+    </div>
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-[0.06] blur-3xl" style="background: #1a4480;"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-12 py-28">
+      <div class="flex items-center gap-2 mb-8 text-xs" style="color: #64748B;">
+        <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <span style="color: #94A3B8;">Tax & Compliance</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <span class="text-xs font-bold px-3 py-1.5 rounded-full text-white" style="background-color: #1a4480;">Tax & Compliance</span>
+        <span class="text-xs" style="color: #64748B;">December 29, 2026</span>
+        <span class="w-1 h-1 rounded-full" style="background-color: #334155;"></span>
+        <span class="text-xs" style="color: #64748B;">13 min read</span>
+      </div>
+
+      <h1 class="text-3xl lg:text-5xl font-black leading-tight text-white mb-4" style="letter-spacing: -0.02em;">
+        Tax Preparation Outsourcing for CPA Firms: The Complete 2027 Guide
+      </h1>
+
+      <p class="text-base lg:text-lg font-semibold mb-6" style="color: #D97706;">
+        Outsourcing moves the preparation. The responsibility stays with you.
+      </p>
+
+      <p class="text-lg leading-relaxed" style="color: #94A3B8; max-width: 640px;">
+        A practical 2027 guide for US CPA and accounting firms: what to outsource, the Section 7216 rules, and how to start with a pilot.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== ARTICLE BODY ===== -->
+  <section class="py-20" style="background-color: #ffffff;">
+    <div class="max-w-6xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-[minmax(0,1fr)_280px] gap-8 lg:gap-10 items-start">
+
+        <article>
+
+          <div class="mb-8">
+            <p class="text-lg leading-relaxed mb-6" style="color: #374151;">
+              <strong style="color: #0F172A;">In short:</strong> Tax preparation outsourcing means a CPA or accounting firm hires a trained external team to prepare tax returns, while the firm keeps the client relationship, the final review, and the signature. US firms can legally use offshore preparers, but they need each client’s signed Section 7216 consent before any tax return information leaves the United States.
+            </p>
+          </div>
+
+          <div class="w-12 h-1 rounded mb-12" style="background-color: #1a4480;"></div>
+
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-5" style="color: #0F172A;">Key takeaways</h2>
+            <div class="space-y-3">
+              {[
+                { label: 'Who does what', desc: 'the outsourcing team prepares; your firm reviews, signs, and e-files.' },
+                { label: 'Main benefits', desc: 'added busy season capacity, less fixed payroll, and more senior time for advisory work.' },
+                { label: 'Legal requirement', desc: 'signed Section 7216 consent before offshore disclosure.' },
+                { label: 'Security requirement', desc: 'a written information security plan (WISP) under the FTC Safeguards Rule.' },
+                { label: 'Best first step', desc: 'a pilot of 10 to 20 returns before scaling up.' },
+              ].map(item => (
+                <div class="flex items-start gap-3 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;"><span class="font-semibold" style="color: #0F172A;">{item.label}:</span> {item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">1</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">What is tax preparation outsourcing?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Tax preparation outsourcing is a service in which an external team, often offshore, prepares tax returns and related workpapers for a CPA or accounting firm. The outsourcing team does the preparation; the firm keeps control of the parts that matter most:
+            </p>
+            <div class="overflow-x-auto mb-5 rounded-2xl border" style="border-color: #E2E8F0;">
+              <table class="w-full text-sm" style="border-collapse: collapse;">
+                <thead>
+                  <tr style="background: #F1F5F9; color: #0F172A;">
+                    <th class="p-4 text-left">The outsourcing team handles</th>
+                    <th class="p-4 text-left">Your firm keeps</th>
+                  </tr>
+                </thead>
+                <tbody style="color: #475569;">
+                  {split.map(([team, firm]) => (
+                    <tr>
+                      <td class="p-4 border-t" style="border-color: #E2E8F0;">{team}</td>
+                      <td class="p-4 border-t font-semibold" style="border-color: #E2E8F0; color: #0F172A;">{firm}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Who outsources? Solo practitioners and small firms use it to get through busy season without hiring seasonal staff. Mid-size firms use it to grow without adding fixed payroll. Larger firms use it to move high-volume, repeatable returns off their senior staff’s desks.
+            </p>
+            <h3 class="text-base font-bold mb-3" style="color: #0F172A;">Returns and work that firms commonly outsource</h3>
+            <div class="space-y-3 mb-5">
+              {[
+                'Individual returns: Form 1040 with Schedules A, B, C, D, E, and SE, and Form 1040-NR for nonresidents',
+                'Business returns: Form 1120 (C corporations), Form 1120-S (S corporations), and Form 1065 (partnerships), including Schedules K-1',
+                'Other federal returns: Form 1041 (trusts and estates) and Form 990 (exempt organizations)',
+                'State returns: state individual, business, and composite returns',
+                'Supporting work: extensions (Forms 4868 and 7004), estimated tax payments, depreciation schedules, and tax-basis bookkeeping clean-up',
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Outsourcing moves the preparation. The responsibility stays with you.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">2</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">What does busy season look like without extra capacity?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              It’s the second week of February. A five-person CPA firm has 600 individual returns coming in, two preparers out sick, and a new business client asking for help with an IRS notice. The partners are reviewing returns at midnight, and extension requests are piling up.
+            </p>
+            <p class="text-base leading-relaxed mb-4 italic" style="color: #475569;">
+              The W-2s are stacked, the K-1s are late, the coffee’s gone cold, and the deadline won’t wait.
+            </p>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              The firm doesn’t need more clients. It needs more hours.
+            </p>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              That’s the problem tax preparation outsourcing solves. Think of it as borrowing hours from another time zone: while your office sleeps, the returns keep moving. Here’s how it works, what the law requires, and how to do it without putting your clients, or your license, at risk.
+            </p>
+            <p class="text-xs italic mb-5" style="color: #94A3B8;">This firm is an illustrative example.</p>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Busy season doesn’t wait for hiring season.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">3</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">Why do CPA firms outsource tax preparation?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              CPA firms outsource tax preparation to add capacity during peak deadlines without adding permanent staff. Tax season has a peculiar sense of timing. It arrives all at once, stays exactly as long as it likes, and leaves you wondering where March went. Outsourcing is how smart firms make the calendar work for them, instead of the other way around.
+            </p>
+            <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+              <img
+                src="/images/tax-prep-outsourcing-capacity.png"
+                alt="Illustrative tax firm workload through the year, with spring and extension peaks above in-house capacity"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs italic mb-5" style="color: #94A3B8;">Typical shape of a tax firm’s workload through the year. Illustrative, not to scale.</p>
+            <div class="space-y-4 mb-5">
+              {[
+                { label: '1. Capacity exactly when you need it', desc: 'Tax work isn’t spread evenly. It piles up before the March 15 and April 15 deadlines and again before the September 15 and October 15 extension deadlines. An outsourced team lets you handle those peaks without carrying full-time salaries all year.' },
+                { label: '2. Lower cost per return', desc: 'Instead of recruiting, training, and paying benefits for seasonal staff, you pay for the work delivered. The savings depend on your current costs, the pricing model, and the provider, so compare your own cost per return before and after rather than relying on headline percentages.' },
+                { label: '3. Faster turnaround', desc: 'With preparation running in a different time zone, work you send in the evening can be prepared and waiting for review the next morning.' },
+                { label: '4. Your senior people do senior work', desc: 'When data entry and first-draft preparation are handled, your partners and managers can spend busy season on review, planning, and the client conversations that actually grow the firm.' },
+                { label: '5. Growth without the hiring risk', desc: 'You can take on new clients, or a new niche such as partnership returns, without committing to permanent hires first.' },
+                { label: '6. Fewer extensions and happier clients', desc: 'More capacity means more returns filed by the original deadline, and fewer last-minute apologies.' },
+              ].map(item => (
+                <div class="p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <div class="text-sm font-bold mb-1" style="color: #0F172A;">{item.label}</div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Hire for your average month. Outsource for your busiest one.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">4</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">What are the rules for outsourcing tax preparation?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-6" style="color: #475569;">
+              Four sets of rules matter most: IRC Section 7216 (client consent), the FTC Safeguards Rule (data security), IRS preparer requirements (PTIN, EFIN, and signature), and, for AICPA members, client disclosure. Outsourcing tax preparation is legal and common; federal law simply sets clear rules for how client data can be shared. Follow them, and you lower your risk considerably. Skip them, and the savings can vanish faster than a refund check.
+            </p>
+
+            <h3 class="text-base font-bold mb-3" style="color: #0F172A;">1. Section 7216: get written client consent first</h3>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Internal Revenue Code Section 7216 makes it a crime for a tax return preparer to knowingly or recklessly disclose or use a client’s tax return information without permission. The key rules for outsourcing:
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                { label: 'Consent comes before any data leaves the US', desc: 'If your firm is in the United States and your outsourcing team is outside it, you must get the client’s signed consent before you share any of their tax return information.' },
+                { label: 'Use the IRS’s mandatory wording', desc: 'For Form 1040 clients, Rev. Proc. 2013-14 sets the format and mandatory language for consent forms, including specific wording for disclosures to a preparer outside the US. The consent should identify the outsourcing preparer and the purpose of the disclosure.' },
+                { label: 'Social Security numbers need extra care', desc: 'For Form 1040-series clients, a US firm can disclose an SSN to an offshore preparer only if both firms maintain an “adequate data protection safeguard” as the IRS defines it, and the client consents. Otherwise, the SSN must be masked or redacted before the information is sent.' },
+                { label: 'Signatures', desc: 'Paper consents need the client’s handwritten signature; electronic consents must follow the IRS’s e-signature rules.' },
+                { label: 'Duration', desc: 'A consent should state how long it lasts. If it doesn’t, it’s generally treated as valid for one year from the date it’s signed, so most firms collect a fresh consent each filing season.' },
+              ].map(item => (
+                <div class="flex items-start gap-3 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;"><span class="font-semibold" style="color: #0F172A;">{item.label}.</span> {item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              The penalties: a criminal violation of Section 7216 is a misdemeanor carrying a fine of up to $1,000, up to one year in prison, or both. The civil penalty under Section 6713 is $250 for each improper disclosure, up to $10,000 a year.
+            </p>
+            <p class="text-base leading-relaxed mb-6" style="color: #475569;">
+              Identity theft cases: if an improper disclosure is connected to identity theft, the civil penalty rises to $1,000 per disclosure (up to $50,000 a year) and the criminal fine to as much as $100,000. See <a href="https://www.law.cornell.edu/uscode/text/26/6713" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">26 U.S.C. § 6713</a>.
+            </p>
+
+            <h3 class="text-base font-bold mb-3" style="color: #0F172A;">2. A written information security plan (WISP)</h3>
+            <p class="text-base leading-relaxed mb-6" style="color: #475569;">
+              Yes, you need one. Under the FTC Safeguards Rule, part of the Gramm-Leach-Bliley Act, every professional tax preparer must have a written information security plan to protect client data. When you outsource, your WISP should cover how data is shared with your partner, who can access it, and what happens if there is a breach. <a href="https://www.irs.gov/pub/irs-pdf/p5708.pdf" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">IRS Publication 5708</a> gives a free WISP template, and <a href="https://www.irs.gov/pub/irs-pdf/p4557.pdf" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Publication 4557, Safeguarding Taxpayer Data</a>, explains the security measures to put in place.
+            </p>
+
+            <h3 class="text-base font-bold mb-3" style="color: #0F172A;">3. PTINs, EFINs, and signing</h3>
+            <div class="space-y-3 mb-6">
+              {[
+                { label: 'PTIN', desc: 'anyone paid to prepare, or help prepare, federal tax returns needs a valid Preparer Tax Identification Number, including preparers on an outsourcing team.' },
+                { label: 'EFIN', desc: 'returns are e-filed under your firm’s Electronic Filing Identification Number, which stays with your firm.' },
+                { label: 'Signature', desc: 'the US preparer who reviews and signs the return remains responsible for its accuracy under IRS rules and, for CPAs and enrolled agents, Circular 230.' },
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;"><span class="font-semibold" style="color: #0F172A;">{item.label}:</span> {item.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <h3 class="text-base font-bold mb-3" style="color: #0F172A;">4. AICPA disclosure: tell clients about third-party providers</h3>
+            <p class="text-base leading-relaxed mb-6" style="color: #475569;">
+              AICPA members must inform clients, preferably in writing, before sharing confidential information with a third-party service provider. Many firms add this to the engagement letter. It does not replace the separate Section 7216 consent. See the <a href="https://www.journalofaccountancy.com/issues/2022/nov/working-with-third-party-experts/" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Journal of Accountancy’s guidance on third-party providers</a>.
+            </p>
+
+            <h3 class="text-base font-bold mb-3" style="color: #0F172A;">5. Data security your partner should offer</h3>
+            <div class="space-y-3 mb-5">
+              {[
+                'Work done inside your own tax software and portals, or through a secure virtual desktop, so client files are never downloaded to personal devices',
+                'Role-based access, multi-factor authentication, and access logs',
+                'Encrypted file transfer, never email attachments',
+                'Signed confidentiality agreements and a written data protection agreement with your firm',
+                'Independent security certifications or audits, such as SOC 2 or ISO 27001 (if the provider claims them, ask to see the reports)',
+              ].map(item => (
+                <div class="flex gap-4 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: #059669;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;">{item}</p>
+                </div>
+              ))}
+            </div>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                No signed consent, no data transfer. That’s the rule.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">5</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">How does tax preparation outsourcing work?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              It works in eight steps: scope the work, collect consents, set up access, agree on standards, run a pilot, scale, review and sign, and measure results. Think of it as a relay race. Your partner runs the middle leg at full speed, but your firm takes the baton at the start and carries it across the finish line, with your signature on it.
+            </p>
+            <div class="my-8 rounded-2xl overflow-hidden shadow-md border" style="border-color: #E2E8F0;">
+              <img
+                src="/images/tax-prep-outsourcing-relay.png"
+                alt="The outsourcing relay: the firm gets consent, gives access, reviews, and signs, while the outsourcing team prepares the return and flags gaps"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+            <p class="text-xs italic mb-5" style="color: #94A3B8;">Your firm starts and finishes every return. Clients never leave your hands.</p>
+            <div class="space-y-3">
+              {[
+                { label: 'Decide what to outsource', desc: 'Start with high-volume, repeatable work, such as Form 1040 preparation or business return workpapers, and keep complex, judgment-heavy clients in-house at first.' },
+                { label: 'Collect Section 7216 consents', desc: 'Send consent forms to every client whose information will be shared, before any data moves.' },
+                { label: 'Set up secure access', desc: 'Give the outsourcing team user access to your tax software, document portal, or a secure remote desktop, with permissions limited to what they need.' },
+                { label: 'Agree on standards', desc: 'Share your checklists, workpaper format, naming rules, and the questions you want flagged rather than guessed.' },
+                { label: 'Run a pilot', desc: 'Send 10 to 20 returns first, review them closely, and give feedback before scaling up.' },
+                { label: 'Scale for busy season', desc: 'Agree on daily volumes, turnaround times, and a clear way to send questions back and forth.' },
+                { label: 'Review and sign', desc: 'Your firm reviews every return, discusses it with the client, signs, and e-files.' },
+                { label: 'Look back after the season', desc: 'Measure turnaround, accuracy, review time saved, and client feedback, then plan next year.' },
+              ].map((item, index) => (
+                <div class="flex gap-4 p-4 rounded-xl" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                  <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-black text-white" style="background-color: #1a4480;">{index + 1}</div>
+                  <div>
+                    <div class="text-sm font-bold mb-1" style="color: #0F172A;">{item.label}</div>
+                    <p class="text-sm leading-relaxed" style="color: #64748B;">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">6</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">How much does tax preparation outsourcing cost?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              The cost depends on return types, complexity, volume, and pricing model. Most providers charge in one of four ways:
+            </p>
+            <div class="overflow-x-auto mb-5 rounded-2xl border" style="border-color: #E2E8F0;">
+              <table class="w-full text-sm" style="border-collapse: collapse;">
+                <thead>
+                  <tr style="background: #F1F5F9; color: #0F172A;">
+                    <th class="p-4 text-left">Model</th>
+                    <th class="p-4 text-left">How it works</th>
+                    <th class="p-4 text-left">Best for</th>
+                  </tr>
+                </thead>
+                <tbody style="color: #475569;">
+                  {pricing.map(([model, how, best]) => (
+                    <tr>
+                      <td class="p-4 border-t font-semibold" style="border-color: #E2E8F0; color: #0F172A;">{model}</td>
+                      <td class="p-4 border-t" style="border-color: #E2E8F0;">{how}</td>
+                      <td class="p-4 border-t" style="border-color: #E2E8F0;">{best}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-base leading-relaxed" style="color: #475569;">
+              Whatever the model, ask exactly what’s included: review rounds, state returns, amended returns, and support during IRS notices can all be extras. In outsourcing, as in life, the cheapest quote is rarely the cheapest outcome.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">7</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">How do you choose a tax preparation outsourcing partner?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Choose a partner with US tax expertise, experience in your software, Section 7216 readiness, documented quality control, and a willingness to run a pilot. Choosing one is a little like choosing a pilot: charm is pleasant, but you’d rather know they’ve flown your route before. Look for:
+            </p>
+            <div class="space-y-3 mb-5">
+              {[
+                { label: 'US tax expertise', desc: 'experience with the returns you file, including the business and state returns your clients need' },
+                { label: 'Your software', desc: 'hands-on experience with your tax software, such as UltraTax CS, CCH Axcess, Lacerte, ProConnect, Drake, or ProSeries' },
+                { label: 'Compliance-ready', desc: 'they understand Section 7216, help you set up consent, follow a written security plan, and hold PTINs' },
+                { label: 'Quality control', desc: 'a defined review process inside their own team before work reaches you' },
+                { label: 'Communication', desc: 'working hours that overlap with yours, a named point of contact, and fast responses to questions' },
+                { label: 'References', desc: 'other US firms who can tell you what working with them is really like' },
+                { label: 'A trial period', desc: 'a willingness to start with a small pilot before a long-term contract' },
+              ].map(item => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <p class="text-sm leading-relaxed" style="color: #64748B;"><span class="font-semibold" style="color: #0F172A;">{item.label}:</span> {item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <div class="p-6 rounded-2xl" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                The right partner feels like an extension of your team, not a vendor you have to chase.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm font-black text-white" style="background-color: #1a4480;">8</div>
+              <h2 class="text-xl font-bold" style="color: #0F172A;">What are common myths about outsourcing tax preparation?</h2>
+            </div>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              Every good idea gathers a few rumors along the way. Here are the ones we hear most, and the facts that retire them.
+            </p>
+            <div class="overflow-x-auto rounded-2xl border" style="border-color: #E2E8F0;">
+              <table class="w-full text-sm" style="border-collapse: collapse;">
+                <thead>
+                  <tr style="background: #F1F5F9; color: #0F172A;">
+                    <th class="p-4 text-left">Myth</th>
+                    <th class="p-4 text-left">The reality</th>
+                  </tr>
+                </thead>
+                <tbody style="color: #475569;">
+                  {myths.map(([myth, reality]) => (
+                    <tr>
+                      <td class="p-4 border-t font-semibold" style="border-color: #E2E8F0; color: #0F172A;">{myth}</td>
+                      <td class="p-4 border-t" style="border-color: #E2E8F0;">{reality}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">Ready to outsource tax preparation this busy season?</h2>
+            <p class="text-base leading-relaxed mb-4" style="color: #475569;">
+              Outsourcing tax preparation isn’t about handing your practice to someone else. It’s about giving your team the hours to review, advise, and grow, while a trained team handles the preparation behind the scenes, safely and within the rules.
+            </p>
+            <p class="text-base leading-relaxed mb-4 italic" style="color: #475569;">
+              The forms will pile, the clock will race, but you can meet them face to face: your clients close, your standards tight, and evenings back by April’s night.
+            </p>
+            <p class="text-base leading-relaxed mb-5" style="color: #475569;">
+              At Ambit Tax & Accounting, we work as an extension of US CPA and accounting firms, preparing individual and business returns in your software, under your review, and with your clients’ data protected at every step. See how we support firms on our <a href="/cpa-tax" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">CPA tax preparation page</a>, and plan the season with <a href="/blog/tax-season-capacity-planning-for-cpa-firms" class="font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">Tax Season Capacity Planning for CPA Firms</a>.
+            </p>
+            <div class="p-6 rounded-2xl mb-6" style="background-color: #FFFDF7; border: 1.5px solid #D97706;">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" style="color: #92400E;">
+                Your clients. Your signature. Our extra hands.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl" style="background-color: #F0FDF4; border: 1.5px solid #86EFAC;">
+              <h3 class="text-base font-bold mb-2" style="color: #166534;">Give your firm extra hands this busy season.</h3>
+              <p class="text-sm sm:text-base leading-relaxed mb-4" style="color: #14532D;">
+                Book a free consultation to talk through your return mix, software, and a pilot before the season peaks.
+              </p>
+              <a href="/contact" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-white rounded-lg transition-all hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+                Book a Free Consultation
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+            </div>
+            <p class="text-sm leading-relaxed mt-5" style="color: #64748B;">
+              This article is general information, not legal or tax advice. Firms should review the Section 7216 regulations and their own professional obligations before sharing client data.
+            </p>
+          </div>
+
+          <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-8" style="color: #0F172A; letter-spacing: -0.02em;">Frequently asked questions</h2>
+            <div class="space-y-4">
+              {faqs.map(faq => (
+                <details class="rounded-xl border p-5" style="border-color: #E2E8F0;">
+                  <summary class="cursor-pointer font-bold" style="color: #0F172A;">{faq.q}</summary>
+                  <p class="mt-3 text-sm leading-relaxed" style="color: #64748B;">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-bold mb-4" style="color: #0F172A;">Sources</h2>
+            <div class="space-y-3">
+              {[
+                { label: 'IRS: Section 7216 information center', href: 'https://www.irs.gov/tax-professionals/section-7216-information-center' },
+                { label: 'IRS Rev. Proc. 2013-14: Consents to disclose or use tax return information', href: 'https://www.irs.gov/pub/irs-drop/rp-13-14.pdf' },
+                { label: '26 CFR 301.7216-3: Disclosure or use permitted only with the taxpayer’s consent', href: 'https://www.law.cornell.edu/cfr/text/26/301.7216-3' },
+                { label: 'IRS Publication 5708: Creating a Written Information Security Plan', href: 'https://www.irs.gov/pub/irs-pdf/p5708.pdf' },
+                { label: 'IRS Publication 4557: Safeguarding Taxpayer Data', href: 'https://www.irs.gov/pub/irs-pdf/p4557.pdf' },
+                { label: 'IRS: Security Summit reminds tax pros they need a Written Information Security Plan', href: 'https://www.irs.gov/newsroom/irs-security-summit-remind-tax-pros-they-need-a-written-information-security-plan-to-protect-client-data' },
+                { label: 'CPA Journal: Considerations for tax return preparers outsourcing overseas', href: 'https://www.cpajournal.com/2025/08/26/considerations-for-tax-return-preparers-outsourcing-overseas/' },
+                { label: 'Journal of Accountancy: Working with third-party experts', href: 'https://www.journalofaccountancy.com/issues/2022/nov/working-with-third-party-experts/' },
+                { label: 'IRS: PTIN requirements for tax return preparers', href: 'https://www.irs.gov/tax-professionals/ptin-requirements-for-tax-return-preparers' },
+                { label: '26 U.S.C. § 6713: Disclosure or use of information by preparers of returns', href: 'https://www.law.cornell.edu/uscode/text/26/6713' },
+              ].map(source => (
+                <div class="flex items-start gap-3">
+                  <div class="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2" style="background-color: #1a4480;"></div>
+                  <a href={source.href} target="_blank" rel="noopener noreferrer" class="text-sm leading-relaxed font-semibold underline hover:text-[#1a4480] transition-colors" style="color: #1a4480;">{source.label}</a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </article>
+
+        <aside class="hidden lg:block" style="position: sticky; top: 96px;">
+          <div class="rounded-2xl p-6 mb-6" style="background-color: #0F172A; border: 1px solid #1E293B;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">About Ambit</div>
+            <p class="text-xs leading-relaxed mb-5" style="color: #94A3B8;">
+              Ambit provides accounting, bookkeeping, and tax outsourcing services for businesses across the UK, US, and UAE. Trusted by 280+ clients with over 8 years of experience.
+            </p>
+            <a href="/contact" class="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold text-white rounded-lg transition-opacity hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+              Book Free Consultation
+            </a>
+          </div>
+
+          <div class="rounded-2xl p-6 mb-6" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">Topics</div>
+            <div class="flex flex-wrap gap-2">
+              {['Tax Outsourcing', 'Section 7216', 'WISP', 'PTIN', 'CPA Firms', 'Busy Season'].map(tag => (
+                <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background-color: #EFF6FF; color: #1a4480; border: 1px solid #BFDBFE;">{tag}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-6" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+            <div class="text-xs font-bold uppercase tracking-widest mb-4" style="color: #64748B;">Key Takeaways</div>
+            <div class="space-y-3">
+              {[
+                'The outsourcing team prepares; your firm reviews, signs, and e-files',
+                'Signed Section 7216 consent comes before any offshore disclosure',
+                'A written information security plan is required under the FTC Safeguards Rule',
+                'Outsourced preparers who are paid to prepare federal returns need a PTIN',
+                'Start with a pilot of 10 to 20 returns before scaling up',
+              ].map(point => (
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: #1a4480;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-xs leading-relaxed" style="color: #64748B;">{point}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20" style="background-color: #0F172A;">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <p class="text-xs font-bold tracking-[0.2em] uppercase mb-4" style="color: #64748B;">Get Expert Help</p>
+      <h2 class="text-3xl lg:text-4xl font-black text-white mb-5" style="letter-spacing: -0.02em;">
+        Ready to Outsource Tax Preparation This Busy Season?
+      </h2>
+      <p class="text-base mb-10" style="color: #94A3B8;">
+        Ambit works as an extension of US CPA and accounting firms, preparing returns in your software, under your review.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/contact" class="inline-flex items-center gap-2 px-8 py-4 text-sm font-bold text-white rounded-lg transition-all hover:opacity-90" style="background: linear-gradient(135deg, #1a4480, #1e5ab5);">
+          Book Free Consultation
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="/blog" class="inline-flex items-center gap-2 px-8 py-4 text-sm font-semibold rounded-lg border transition-all hover:bg-white/5" style="color: #94A3B8; border-color: #334155;">
+          More Articles
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
